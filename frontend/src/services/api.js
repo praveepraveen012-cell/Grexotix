@@ -51,7 +51,9 @@ async function request(path, { method = 'GET', body, headers = {}, idempotencyKe
     const fallbackMessage =
       !isJson && response.status === 404
         ? 'The submission service is currently unavailable (404). Please try again shortly or email info@grexotix.com directly.'
-        : `Request failed (${response.status}). Please try again or email info@grexotix.com directly.`;
+        : !isJson && response.status === 405
+          ? 'The submission service is currently unable to accept POST requests (405). Please try again shortly or email info@grexotix.com directly.'
+          : `Request failed (${response.status}). Please try again or email info@grexotix.com directly.`;
     throw new ApiError(
       errPayload.message || fallbackMessage,
       {

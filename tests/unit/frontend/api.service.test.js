@@ -111,6 +111,15 @@ describe('frontend API service', () => {
       code: 'REQUEST_FAILED',
       message: 'The submission service is currently unavailable (404). Please try again shortly or email info@grexotix.com directly.',
     });
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      mockJsonResponse(405, null, 'text/html'),
+    );
+    await expect(api.submitContact({})).rejects.toMatchObject({
+      status: 405,
+      code: 'REQUEST_FAILED',
+      message: 'The submission service is currently unable to accept POST requests (405). Please try again shortly or email info@grexotix.com directly.',
+    });
   });
 
   test('throws NETWORK_ERROR ApiError when fetch rejects', async () => {

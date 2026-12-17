@@ -55,12 +55,12 @@ describe('mailService', () => {
     expect(result.sent).toBe(true);
     expect(result.to).toBe('info@grexotix.com');
     expect(result.replyTo).toBe('user@example.com');
-    expect(result.subject).toBe('New Contact Enquiry – Grexotix');
+    expect(result.subject).toBe('New Website Contact Enquiry – Grexotix');
     expect(sendMail).toHaveBeenCalledTimes(1);
     const mailArgs = sendMail.mock.calls[0][0];
     expect(mailArgs.to).toBe('info@grexotix.com');
     expect(mailArgs.replyTo).toBe('user@example.com');
-    expect(mailArgs.subject).toBe('New Contact Enquiry – Grexotix');
+    expect(mailArgs.subject).toBe('New Website Contact Enquiry – Grexotix');
     expect(mailArgs.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(mailArgs.html).toContain('Acme &amp; Co');
     expect(mailArgs.html).toContain('Submission Date &amp; Time');
@@ -68,10 +68,10 @@ describe('mailService', () => {
   });
 
   it('derives clear subjects for WordPress, Appointments, Training, Careers, Internships, Events, and Newsletter', () => {
-    expect(resolveFormMeta({ enquiryType: 'CONTACT', sourcePage: '/services/wordpress-development', interestedService: 'WordPress Development' }).subject).toBe('New WordPress Service Enquiry – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'CONTACT', sourcePage: '/services/wordpress-development', interestedService: 'WordPress Development' }).subject).toBe('New WordPress Development Enquiry – Grexotix');
     expect(resolveFormMeta({ enquiryType: 'CONTACT', sourcePage: '/contact-us', metadata: { selectedEnquiryCategory: 'Consulting' } }).subject).toBe('New Appointment Request – Grexotix');
     expect(resolveFormMeta({ enquiryType: 'TRAINING', sourcePage: '/campus-to-corporate' }).subject).toBe('New Education & Training Enquiry – Grexotix');
-    expect(resolveFormMeta({ enquiryType: 'CAREER', sourcePage: '/careers' }).subject).toBe('New Career Application – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'CAREER', sourcePage: '/careers' }).subject).toBe('New Job Application – Grexotix');
     expect(resolveFormMeta({ enquiryType: 'INTERNSHIP', sourcePage: '/internship' }).subject).toBe('New Internship Application – Grexotix');
     expect(resolveFormMeta({ enquiryType: 'EVENT', sourcePage: '/register-for-events' }).subject).toBe('New Event Registration – Grexotix');
     expect(resolveFormMeta({ enquiryType: 'NEWSLETTER', sourcePage: 'footer' }).subject).toBe('New Newsletter Subscription – Grexotix');

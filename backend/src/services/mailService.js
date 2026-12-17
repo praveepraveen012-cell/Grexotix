@@ -73,7 +73,7 @@ function resolveFormMeta(enquiry) {
   if (type === 'CAREER') {
     return {
       formName: 'Career Application Form',
-      subject: 'New Career Application – Grexotix',
+      subject: 'New Job Application – Grexotix',
     };
   }
   if (type === 'INTERNSHIP') {
@@ -93,8 +93,8 @@ function resolveFormMeta(enquiry) {
   if (source.startsWith('/services/')) {
     if (/wordpress/i.test(service) || source.includes('wordpress')) {
       return {
-        formName: 'WordPress Service Enquiry Form',
-        subject: 'New WordPress Service Enquiry – Grexotix',
+        formName: 'WordPress Development Enquiry Form',
+        subject: 'New WordPress Development Enquiry – Grexotix',
       };
     }
     const label = service || 'Service';
@@ -117,7 +117,7 @@ function resolveFormMeta(enquiry) {
 
   return {
     formName: 'Contact Us Enquiry Form',
-    subject: 'New Contact Enquiry – Grexotix',
+    subject: 'New Website Contact Enquiry – Grexotix',
   };
 }
 

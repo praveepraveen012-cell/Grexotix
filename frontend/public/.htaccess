@@ -7,9 +7,9 @@
   RewriteEngine On
   RewriteBase /
 
-  # Enforce HTTPS
+  # Enforce HTTPS while preserving HTTP method (e.g., POST bodies)
   RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=308]
 
   # Do not rewrite /api requests (handled by cPanel Node.js Passenger App / Proxy)
   RewriteCond %{REQUEST_URI} ^/api(/|$) [NC]

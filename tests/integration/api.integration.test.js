@@ -58,6 +58,13 @@ describe('Grexotix REST API integration tests', () => {
     expect(allowed.status).toBe(200);
     expect(allowed.headers['access-control-allow-origin']).toBe('http://localhost:5173');
 
+    const preflight = await request(app)
+      .options('/api/enquiries/contact')
+      .set('Origin', 'http://localhost:5173')
+      .set('Access-Control-Request-Method', 'POST');
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers['access-control-allow-methods']).toContain('POST');
+
     const denied = await request(app).get('/').set('Origin', 'https://evil.example');
     expect(denied.status).toBe(403);
     expect(denied.body.error.code).toBe('CORS_DENIED');
@@ -157,7 +164,7 @@ describe('Grexotix REST API integration tests', () => {
         formStartedAt: Date.now() - 5000,
       });
     expect(stripped.status).toBe(201);
-    expect(sendMailMock.mock.calls.at(-1)[0].subject).toBe('New WordPress Service Enquiry – Grexotix');
+    expect(sendMailMock.mock.calls.at(-1)[0].subject).toBe('New WordPress Development Enquiry – Grexotix');
 
     // Returns 503 EMAIL_DELIVERY_FAILED when SMTP is unavailable
     env.smtp.enabled = false;
@@ -289,7 +296,7 @@ describe('Grexotix REST API integration tests', () => {
     const careerMail = sendMailMock.mock.calls.at(-1)[0];
     expect(careerMail.to).toBe('info@grexotix.com');
     expect(careerMail.replyTo).toBe('priya@example.com');
-    expect(careerMail.subject).toBe('New Career Application – Grexotix');
+    expect(careerMail.subject).toBe('New Job Application – Grexotix');
     expect(careerMail.attachments).toHaveLength(1);
     expect(careerMail.attachments[0].filename).toBe('priya-resume.pdf');
     if (savedKey) await deleteResumeFile(savedKey);
