@@ -3,18 +3,18 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
  * Homepage-exclusive horizontal client logo carousel:
- * 3 larger logos per desktop frame, 2 tablet, 1 mobile.
+ * 5 logos per desktop frame, 3 tablet, 1 mobile.
  * White plates keep dark-ink client logos 100% legible over the dark-purple theme.
  */
 export default function ClientLogoCarousel({ clients = [], label = 'Prestigious client logos' }) {
-  const [perView, setPerView] = useState(3);
+  const [perView, setPerView] = useState(5);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const update = () => {
       if (window.innerWidth < 640) setPerView(1);
-      else if (window.innerWidth < 1024) setPerView(2);
-      else setPerView(3);
+      else if (window.innerWidth < 1024) setPerView(3);
+      else setPerView(5);
     };
     update();
     window.addEventListener('resize', update);
@@ -45,25 +45,25 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
           {pages.map((pageClients, pageIdx) => (
             <div
               key={pageIdx}
-              className={`grid w-full shrink-0 gap-5 sm:gap-6 ${
-                perView === 1 ? 'grid-cols-1' : perView === 2 ? 'grid-cols-2' : 'grid-cols-3'
+              className={`grid w-full shrink-0 gap-4 sm:gap-5 ${
+                perView === 1 ? 'grid-cols-1' : perView === 3 ? 'grid-cols-3' : 'grid-cols-5'
               }`}
               aria-hidden={pageIdx !== index}
             >
               {pageClients.map((client) => (
                 <div
                   key={client.name}
-                  className="gx-logo-tile flex h-40 flex-col items-center justify-center rounded-xl border border-white/20 bg-white px-6 py-5 sm:h-44"
+                  className="gx-logo-tile flex h-40 flex-col items-center justify-center rounded-xl border border-white/20 bg-white px-4 py-4 sm:h-44"
                 >
-                  <div className="flex h-22 w-full items-center justify-center sm:h-24">
+                  <div className="flex h-20 w-full items-center justify-center overflow-hidden sm:h-22">
                     <img
                       src={client.logo}
                       alt={client.name}
-                      className="max-h-20 max-w-full object-contain sm:max-h-24"
+                      className="h-auto w-auto max-h-16 max-w-full object-contain sm:max-h-20"
                       loading="eager"
                     />
                   </div>
-                  <p className="mt-2.5 text-center font-heading text-[13.5px] font-semibold text-[#200142]">
+                  <p className="mt-2.5 line-clamp-2 w-full text-center font-heading text-[12.5px] leading-snug font-semibold text-[#200142] sm:text-[13px]">
                     {client.name}
                   </p>
                 </div>
