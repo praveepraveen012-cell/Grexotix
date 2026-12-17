@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Target } from 'lucide-react';
+import { ArrowRight, Target } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
@@ -46,8 +46,8 @@ export default function SchoolsPage() {
             />
           </div>
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Whole-Child Development</p>
-            <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
+            <p className="text-xs font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Whole-Child Development</p>
+            <h2 className="mt-2 text-[26px] leading-tight font-bold text-white sm:text-[34px]">
               Skills Beyond Textbooks, Starting at the Right Age
             </h2>
             <p className="mt-3 text-[16px] leading-relaxed text-body-muted">
@@ -61,8 +61,7 @@ export default function SchoolsPage() {
                 'Communication & EI',
                 'Leadership & Ethics',
               ].map((tag) => (
-                <div key={tag} className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.045] px-3.5 py-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                <div key={tag} className="rounded-lg border border-[#1F3B68] bg-[#0B1A36] px-4 py-2.5 text-center">
                   <span>{tag}</span>
                 </div>
               ))}
@@ -74,7 +73,7 @@ export default function SchoolsPage() {
       <section className="border-t border-white/15 gx-section-alt py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Grade-Wise Learning Journey</h2>
+            <h2 className="text-[26px] leading-tight font-bold text-white sm:text-[34px]">Grade-Wise Learning Journey</h2>
             <p className="mt-2 text-sm text-body-muted">Select a grade band to explore focus areas, key modules, and student outcomes.</p>
           </div>
 
@@ -94,8 +93,8 @@ export default function SchoolsPage() {
                   onClick={() => setActiveId(g.id)}
                   className={`cursor-pointer rounded-lg border px-4 py-2.5 text-sm font-bold transition-all ${
                     selected
-                      ? 'border-white/20 bg-[#200142] border border-white/25 text-white shadow-sm'
-                      : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
+                      ? 'border-white/20 bg-[#0E2244] border border-white/25 text-white shadow-sm'
+                      : 'border-white/15 bg-[#0E2244] text-white hover:border-white/40'
                   }`}
                 >
                   {g.label}
@@ -104,28 +103,27 @@ export default function SchoolsPage() {
             })}
           </div>
 
-          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-white/15 bg-[#200142] p-7 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
+          <div role="tabpanel" className="mx-auto mt-8 max-w-4xl rounded-2xl border border-white/15 bg-[#0E2244] p-7 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white border border-white/15">{current.label}</span>
-              <span className="text-xs font-semibold tracking-wider text-[#D0CCD8] uppercase">{current.stage}</span>
+              <span className="text-xs font-semibold tracking-wider text-[#C8D4E6] uppercase">{current.stage}</span>
             </div>
-            <h3 className="mt-3 text-2xl font-extrabold text-white">{current.stage}</h3>
+            <h3 className="mt-3 text-2xl font-bold text-white">{current.stage}</h3>
             <p className="mt-2 text-[15px] text-body-muted">
               <strong className="text-white">Focus:</strong> {current.focus}
             </p>
 
-            <h4 className="mt-6 text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">What Students Learn</h4>
-            <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <h4 className="mt-6 text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">What Students Learn</h4>
+            <ul className="mt-3 grid list-disc grid-cols-1 gap-2.5 pl-5 marker:text-[#F2C230] sm:grid-cols-2">
               {current.learnings.map((l) => (
-                <li key={l} className="flex items-start gap-2.5 rounded-lg border border-white/15 bg-white/[0.045] p-3 text-sm text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-                  <span>{l}</span>
+                <li key={l} className="rounded-lg border border-[#1F3B68] bg-[#0B1A36] px-3.5 py-2.5 text-sm text-white">
+                  {l}
                 </li>
               ))}
             </ul>
 
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-white/20 bg-white/10 p-4 text-sm text-white">
-              <Target className="mt-0.5 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+              <Target className="mt-0.5 h-5 w-5 shrink-0 text-[#C8D4E6]" aria-hidden="true" />
               <div>
                 <span className="font-bold">Outcome: </span>
                 {current.outcome}

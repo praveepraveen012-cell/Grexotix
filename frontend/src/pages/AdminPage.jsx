@@ -18,11 +18,11 @@ import { SITE } from '../data/site';
 import { api } from '../services/api';
 
 const STATUS_BADGES = {
-  NEW: 'bg-[#200142] text-white border-white/30',
+  NEW: 'bg-[#0E2244] text-white border-white/30',
   IN_PROGRESS: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
-  CONTACTED: 'bg-white/12 text-[#D0CCD8] border-white/25',
+  CONTACTED: 'bg-white/12 text-[#C8D4E6] border-white/25',
   RESOLVED: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
-  ARCHIVED: 'bg-white/[0.06] text-[#D0CCD8] border-white/14',
+  ARCHIVED: 'bg-white/[0.06] text-[#C8D4E6] border-white/14',
 };
 
 const INPUT_CLASS = 'gx-input';
@@ -169,16 +169,16 @@ export default function AdminPage() {
       <>
         <Seo title="Admin Sign In" description="Protected Grexotix enquiry management portal." path="/admin" noIndex />
         <section className="flex min-h-[78vh] items-center justify-center gx-section-alt px-4 py-16">
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#200142] p-8 shadow-[var(--shadow-card)] gx-card-hover">
+          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#0E2244] p-8 shadow-[var(--shadow-card)] gx-card-hover">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center rounded-md bg-white px-3 py-1.5">
                 <img src={SITE.logo} alt="Grexotix" className="h-8 w-auto object-contain" />
               </span>
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8]">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#C8D4E6]">
                 <Lock className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>
-            <h1 className="mt-6 text-2xl font-extrabold text-white">Admin Enquiry Portal</h1>
+            <h1 className="mt-6 text-2xl font-bold text-white">Admin Enquiry Portal</h1>
             <p className="mt-1.5 text-sm text-body-muted">
               Sign in with your authorized administrator account to manage website enquiries.
             </p>
@@ -238,7 +238,7 @@ export default function AdminPage() {
           {/* Top Bar */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-extrabold text-white sm:text-3xl">Enquiry Management Dashboard</h1>
+              <h1 className="text-2xl font-bold text-white sm:text-3xl">Enquiry Management Dashboard</h1>
               <p className="mt-1 text-sm text-body-muted">
                 Signed in as <strong className="text-white">{authState.user.fullName}</strong> ({authState.user.email})
               </p>
@@ -250,7 +250,7 @@ export default function AdminPage() {
               </Button>
               <a
                 href={api.adminExportUrl({ search: filters.search, type: filters.type, status: filters.status })}
-                className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-4 py-2 font-heading text-sm font-semibold text-white hover:border-white/45 hover:bg-[#2C0657]"
+                className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0E2244] px-4 py-2 font-heading text-sm font-semibold text-white hover:border-white/45 hover:bg-[#142D57]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export CSV
@@ -267,23 +267,23 @@ export default function AdminPage() {
             <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-5">
               {[
                 ['Total Enquiries', stats.totalEnquiries, 'text-white'],
-                ['New', stats.newEnquiries, 'text-[#D0CCD8]'],
-                ['Pending / Active', stats.pendingEnquiries, 'text-orange-cta'],
+                ['New', stats.newEnquiries, 'text-[#C8D4E6]'],
+                ['Pending / Active', stats.pendingEnquiries, 'text-[#F2C230]'],
                 ['Resolved', stats.resolvedEnquiries, 'text-emerald-300'],
                 ['Subscribers', stats.activeSubscribers, 'text-white'],
               ].map(([label, val, color]) => (
-                <div key={label} className="rounded-xl border border-white/15 bg-[#200142] p-5 shadow-[var(--shadow-card)] gx-card-hover">
+                <div key={label} className="rounded-xl border border-white/15 bg-[#0E2244] p-5 shadow-[var(--shadow-card)] gx-card-hover">
                   <p className="text-xs font-semibold tracking-wider text-body-muted uppercase">{label}</p>
-                  <p className={`mt-2 font-heading text-3xl font-extrabold ${color}`}>{val}</p>
+                  <p className={`mt-2 font-heading text-3xl font-bold ${color}`}>{val}</p>
                 </div>
               ))}
             </div>
           )}
 
           {/* Filters */}
-          <div className="mt-7 flex flex-col gap-3 rounded-xl border border-white/15 bg-[#200142] p-4 shadow-[var(--shadow-card)] gx-card-hover md:flex-row md:items-center">
+          <div className="mt-7 flex flex-col gap-3 rounded-xl border border-white/15 bg-[#0E2244] p-4 shadow-[var(--shadow-card)] gx-card-hover md:flex-row md:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#D0CCD8]/80" aria-hidden="true" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#C8D4E6]/80" aria-hidden="true" />
               <input
                 type="search"
                 value={filters.search}
@@ -329,10 +329,10 @@ export default function AdminPage() {
           )}
 
           {/* Table */}
-          <div className="mt-5 overflow-hidden rounded-xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover">
+          <div className="mt-5 overflow-hidden rounded-xl border border-white/15 bg-[#0E2244] shadow-[var(--shadow-card)] gx-card-hover">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-                <thead className="bg-[#200142] text-xs tracking-wider text-white/90 uppercase">
+                <thead className="bg-[#0E2244] text-xs tracking-wider text-white/90 uppercase">
                   <tr>
                     <th className="px-4 py-3.5">Ref</th>
                     <th className="px-4 py-3.5">Type</th>
@@ -439,13 +439,13 @@ export default function AdminPage() {
       {/* Detail Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#060024]/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#061124]/70 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0E2244] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -457,8 +457,8 @@ export default function AdminPage() {
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <span className="font-mono text-xs font-bold text-[#D0CCD8]">{selected.referenceCode} · {selected.enquiryType}</span>
-            <h2 className="mt-1 text-2xl font-extrabold text-white">{selected.fullName}</h2>
+            <span className="font-mono text-xs font-bold text-[#C8D4E6]">{selected.referenceCode} · {selected.enquiryType}</span>
+            <h2 className="mt-1 text-2xl font-bold text-white">{selected.fullName}</h2>
             <p className="text-sm text-body-muted">{formatDate(selected.createdAt)} · Source: {selected.sourcePage || '—'}</p>
 
             <dl className="mt-5 grid grid-cols-1 gap-3 rounded-xl border border-white/15 bg-white/[0.045] p-4 text-sm sm:grid-cols-2">
@@ -472,7 +472,7 @@ export default function AdminPage() {
 
             <div className="mt-5">
               <p className="text-xs font-bold tracking-wider text-white uppercase">Message / Requirements</p>
-              <p className="mt-1.5 whitespace-pre-line rounded-lg border border-white/15 bg-[#200142] p-3.5 text-sm text-body">
+              <p className="mt-1.5 whitespace-pre-line rounded-lg border border-white/15 bg-[#0E2244] p-3.5 text-sm text-body">
                 {selected.message}
               </p>
             </div>
@@ -488,7 +488,7 @@ export default function AdminPage() {
                 </div>
                 <a
                   href={api.adminResumeUrl(selected.id)}
-                  className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-4 py-2 text-xs font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
+                  className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0E2244] px-4 py-2 text-xs font-bold text-white hover:border-white/45 hover:bg-[#142D57]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   Download Resume

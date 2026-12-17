@@ -123,7 +123,7 @@ export default function InternshipPage() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {INTERNSHIP_AREAS.map((area) => (
               <div key={area.number} className="rounded-xl border border-white/15 bg-white/[0.045] p-5">
-                <span className="font-heading text-xl font-extrabold text-[#D0CCD8]">{area.number}</span>
+                <span className="font-heading text-xl font-bold text-[#C8D4E6]">{area.number}</span>
                 <h2 className="mt-2 text-base font-bold text-white">{area.title}</h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-body-muted">{area.desc}</p>
               </div>
@@ -132,16 +132,13 @@ export default function InternshipPage() {
 
           <div className="mt-10 rounded-xl border border-white/20 bg-white/10 p-6">
             <h3 className="text-base font-bold text-white">Terms of Internship</h3>
-            <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-white md:grid-cols-3">
+            <ul className="mt-3 grid list-disc grid-cols-1 gap-x-6 gap-y-2 pl-5 text-sm text-white marker:text-[#F2C230] md:grid-cols-3">
               {[
                 'Flexible durations from 15 days to 6 months',
                 '30-day minimum track subject to program terms/stipend',
                 '10-day mandatory orientation if opting without training',
               ].map((t) => (
-                <li key={t} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-                  <span>{t}</span>
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
           </div>
@@ -150,13 +147,13 @@ export default function InternshipPage() {
 
       <section className="border-t border-white/15 gx-section-alt py-16">
         <div className="gx-container max-w-3xl">
-          <div className="rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-8">
-            <h2 className="text-2xl font-extrabold text-white">Apply for Internship</h2>
+          <div className="rounded-2xl border border-white/15 bg-[#0E2244] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-8">
+            <h2 className="text-2xl font-bold text-white">Apply for Internship</h2>
             <p className="mt-1 text-sm text-body-muted">Fill in your academic background and preferred track.</p>
 
             {state.status === 'success' && (
               <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-100">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
                 <span>{state.message}</span>
               </div>
             )}
@@ -251,7 +248,7 @@ export default function InternshipPage() {
                         type="button"
                         onClick={() => toggleSkill(sk)}
                         className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                          checked ? 'border-white/60 bg-[#2C0657] text-white' : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
+                          checked ? 'border-white/60 bg-[#142D57] text-white' : 'border-white/15 bg-[#0E2244] text-white hover:border-white/40'
                         }`}
                       >
                         {sk}

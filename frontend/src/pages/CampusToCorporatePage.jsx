@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Bot,
-  CheckCircle2,
+  Briefcase,
   ChevronDown,
   ChevronRight,
   FileText,
@@ -32,10 +32,10 @@ import {
 } from '../data/campusToCorporate';
 
 const AUDIENCE_STYLES = {
-  purple: 'bg-[#200142] text-white border-white/20',
-  plum: 'bg-white/10 text-[#D0CCD8] border-white/20',
-  emerald: 'bg-[#200142] text-white border-white/20',
-  orange: 'bg-[#200142] text-white border-white/20',
+  purple: 'bg-[#142D57] text-[#F2C230] border-[#2D5087]',
+  plum: 'bg-[#142D57] text-white border-[#2D5087]',
+  emerald: 'bg-[#142D57] text-[#F2C230] border-[#2D5087]',
+  orange: 'bg-[#142D57] text-[#FCA5A5] border-[#2D5087]',
 };
 
 const PLACEMENT_CHECKLIST = [
@@ -63,7 +63,7 @@ const CAREER_READINESS_PILLARS = [
     desc: 'Impactful ATS-ready resumes, LinkedIn positioning, and personal brand clarity.',
   },
   {
-    icon: CheckCircle2,
+    icon: Briefcase,
     title: 'Workplace Readiness',
     desc: 'Corporate etiquette, accountability, collaboration tools, and day-one adaptability.',
   },
@@ -130,17 +130,16 @@ export default function CampusToCorporatePage() {
       <section className="gx-hero-surface relative overflow-hidden text-white">
         <div className="gx-container relative grid grid-cols-1 items-center gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <div className="lg:col-span-6">
-            <p className="mb-3 inline-flex items-center gap-2 font-heading text-[13px] font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
-              <span className="h-0.5 w-7 bg-[#D0CCD8]" aria-hidden="true" />
+            <p className="mb-3 font-heading text-[13px] font-bold tracking-[0.14em] text-[#F2C230] uppercase">
               Grexotix | Training &amp; Development
             </p>
-            <h1 className="text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
-              CAMPUS TO <span className="text-[#D0CCD8]">CORPORATE</span>
+            <h1 className="text-[36px] leading-[1.08] font-bold tracking-tight text-white sm:text-[46px] lg:text-[54px]">
+              CAMPUS TO <span className="text-[#F2C230]">CORPORATE</span>
             </h1>
             <p className="mt-3 font-heading text-lg font-bold text-white sm:text-2xl">
               Bridging Education, Skills &amp; Industry
             </p>
-            <p className="mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
+            <p className="mt-3.5 max-w-xl text-[15.5px] leading-relaxed text-[#C8D4E6] sm:text-[17.5px]">
               Building confident graduates, capable professionals and future-ready organisations through practical,
               industry-oriented learning.
             </p>
@@ -155,22 +154,22 @@ export default function CampusToCorporatePage() {
             </div>
             <div className="mt-6 grid max-w-md grid-cols-3 gap-4 border-t border-white/20 pt-5 text-left">
               <div>
-                <p className="font-heading text-2xl font-extrabold text-white">15</p>
-                <p className="text-[13px] text-[#D0CCD8]">Structured Programs</p>
+                <p className="font-heading text-2xl font-bold text-white">15</p>
+                <p className="text-[13px] text-[#C8D4E6]">Structured Programs</p>
               </div>
               <div>
-                <p className="font-heading text-2xl font-extrabold text-white">5</p>
-                <p className="text-[13px] text-[#D0CCD8]">Program Categories</p>
+                <p className="font-heading text-2xl font-bold text-white">5</p>
+                <p className="text-[13px] text-[#C8D4E6]">Program Categories</p>
               </div>
               <div>
-                <p className="font-heading text-2xl font-extrabold text-white">3</p>
-                <p className="text-[13px] text-[#D0CCD8]">Delivery Formats</p>
+                <p className="font-heading text-2xl font-bold text-white">3</p>
+                <p className="text-[13px] text-[#C8D4E6]">Delivery Formats</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#060024] shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#061124] shadow-2xl">
               <img
                 src={assetUrl('/images/photos/c2c-hero-mentor.jpg')}
                 alt="Experienced corporate mentor interacting with college students in a modern learning room"
@@ -186,8 +185,8 @@ export default function CampusToCorporatePage() {
       <section className="bg-transparent py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Who We Serve</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Who We Serve</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Skills for Every Stage of Growth
             </h2>
             <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
@@ -198,7 +197,7 @@ export default function CampusToCorporatePage() {
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {C2C_AUDIENCES.map((aud, idx) => (
               <Reveal key={aud.title} delay={idx * 45}>
-                <div className="flex h-full flex-col rounded-xl border border-white/15 bg-[#200142] p-5 shadow-[var(--shadow-card)] gx-card-hover transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40">
+                <div className="flex h-full flex-col rounded-xl border border-white/15 bg-[#0E2244] p-5 shadow-[var(--shadow-card)] gx-card-hover transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40">
                   <span
                     className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${AUDIENCE_STYLES[aud.accent]}`}
                   >
@@ -217,8 +216,8 @@ export default function CampusToCorporatePage() {
       <section id="programs" className="scroll-mt-20 border-y border-white/15 bg-white/[0.045] py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Complete Program Catalog</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Complete Program Catalog</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Training Programs That Make a Difference
             </h2>
             <p className="mt-2.5 text-[15.5px] text-body-muted sm:text-[17px]">
@@ -233,7 +232,7 @@ export default function CampusToCorporatePage() {
               return (
                 <div
                   key={cat.id}
-                  className="overflow-hidden rounded-2xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover"
+                  className="overflow-hidden rounded-2xl border border-white/15 bg-[#0E2244] shadow-[var(--shadow-card)] gx-card-hover"
                 >
                   <div className={`h-1.5 w-full ${cat.topBarClass}`} />
                   <div className="p-5 sm:p-6">
@@ -246,7 +245,7 @@ export default function CampusToCorporatePage() {
                           <DynamicIcon name={cat.icon} className="h-5 w-5" />
                         </span>
                         <div>
-                          <h3 className="text-[20px] font-extrabold text-white sm:text-[23px]">{cat.title}</h3>
+                          <h3 className="text-[20px] font-bold text-white sm:text-[23px]">{cat.title}</h3>
                           <p className="mt-0.5 text-[15px] text-body-muted">{cat.shortDesc}</p>
                         </div>
                       </div>
@@ -274,7 +273,7 @@ export default function CampusToCorporatePage() {
                                   <p className="mt-0.5 text-[14.5px] text-body-muted">{prog.shortDesc}</p>
                                 </div>
                                 <ChevronDown
-                                  className={`h-5 w-5 shrink-0 text-[#D0CCD8] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                                  className={`h-5 w-5 shrink-0 text-[#C8D4E6] transition-transform ${isOpen ? 'rotate-180' : ''}`}
                                   aria-hidden="true"
                                 />
                               </button>
@@ -289,7 +288,7 @@ export default function CampusToCorporatePage() {
                                 </button>
                                 <Link
                                   to={`/campus-to-corporate/${prog.slug}`}
-                                  className="inline-flex items-center gap-0.5 text-sm font-bold text-[#D0CCD8] hover:text-white"
+                                  className="inline-flex items-center gap-0.5 text-sm font-bold text-[#C8D4E6] hover:text-white"
                                 >
                                   Full Page
                                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -302,7 +301,7 @@ export default function CampusToCorporatePage() {
                                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                                   <div className="space-y-3 lg:col-span-5">
                                     <div>
-                                      <p className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Objective</p>
+                                      <p className="text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">Objective</p>
                                       <p className="mt-1 text-[15px] leading-relaxed text-body">{prog.objective}</p>
                                     </div>
                                     <div className="rounded-lg border border-white/20 bg-white/10 p-3.5">
@@ -315,10 +314,10 @@ export default function CampusToCorporatePage() {
                                   </div>
 
                                   <div className="lg:col-span-7">
-                                    <p className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Key Modules</p>
+                                    <p className="text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">Key Modules</p>
                                     <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                                       {prog.keyModules.map((mod) => (
-                                        <li key={mod.title} className="rounded-lg border border-white/15 bg-[#200142] p-3">
+                                        <li key={mod.title} className="rounded-lg border border-white/15 bg-[#0E2244] p-3">
                                           <p className="text-[14.5px] font-bold text-white">{mod.title}</p>
                                           <p className="mt-0.5 text-[13.5px] leading-snug text-body-muted">{mod.detail}</p>
                                         </li>
@@ -367,8 +366,8 @@ export default function CampusToCorporatePage() {
             </div>
           </Reveal>
           <Reveal delay={60} className="lg:col-span-6">
-            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Placement Readiness</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">Placement Readiness</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Campus Placement Preparation That Converts Into Offers
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
@@ -376,12 +375,14 @@ export default function CampusToCorporatePage() {
               off-campus recruitment drives.
             </p>
             <ul className="mt-5 space-y-2.5">
-              {PLACEMENT_CHECKLIST.map((item) => (
+              {PLACEMENT_CHECKLIST.map((item, idx) => (
                 <li
                   key={item.title}
-                  className="flex items-start gap-3 rounded-lg border border-white/15 bg-white/[0.045] p-3.5"
+                  className="flex items-start gap-3.5 rounded-lg border border-[#1F3B68] bg-[#0B1A36] p-3.5"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#142D57] font-heading text-xs font-bold text-[#F2C230]">
+                    {idx + 1}
+                  </span>
                   <div>
                     <p className="text-[15.5px] font-bold text-white">{item.title}</p>
                     <p className="text-sm text-body-muted">{item.desc}</p>
@@ -394,17 +395,17 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* SECTION E – FROM CAMPUS LEARNING TO CAREER READINESS */}
-      <section className="gx-purple-gradient py-12 text-white sm:py-14 lg:py-16">
+      <section className="gx-blue-gradient py-12 text-white sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="font-heading text-sm font-bold tracking-[0.12em] text-[#D0CCD8] uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.12em] text-[#C8D4E6] uppercase">
                 Career Readiness Pillars
               </p>
-              <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+              <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
                 From Campus Learning to Career Readiness
               </h2>
-              <p className="mt-2.5 text-[15.5px] text-[#D0CCD8] sm:text-[17px]">
+              <p className="mt-2.5 text-[15.5px] text-[#C8D4E6] sm:text-[17px]">
                 Moving learners beyond textbook theory into practical workplace habits, recruiter-ready profiles, and
                 polished communication.
               </p>
@@ -419,12 +420,12 @@ export default function CampusToCorporatePage() {
             {CAREER_READINESS_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="gx-purple-card rounded-xl p-5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/12 text-[#D0CCD8]">
+                <div key={item.title} className="gx-blue-card rounded-xl p-5">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/12 text-[#C8D4E6]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-3.5 text-[19px] font-bold text-white">{item.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#D0CCD8]">{item.desc}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#C8D4E6]">{item.desc}</p>
                 </div>
               );
             })}
@@ -436,8 +437,8 @@ export default function CampusToCorporatePage() {
       <section className="bg-transparent py-12 sm:py-14 lg:py-16">
         <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="order-2 lg:order-1 lg:col-span-6">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">AI &amp; Future Technology</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">AI &amp; Future Technology</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Preparing Learners for an AI-Driven Workplace
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
@@ -485,8 +486,8 @@ export default function CampusToCorporatePage() {
       <section className="border-y border-white/15 gx-section-alt py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Training Methodology</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Training Methodology</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Learning That Goes Beyond the Classroom
             </h2>
           </div>
@@ -494,22 +495,22 @@ export default function CampusToCorporatePage() {
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-5">
             {C2C_PROCESS_STEPS.map((step, idx) => (
               <div key={step.number} className="relative">
-                <div className="flex h-full flex-col rounded-xl border border-white/15 bg-[#200142] p-5 shadow-[var(--shadow-card)] gx-card-hover">
+                <div className="flex h-full flex-col rounded-xl border border-white/15 bg-[#0E2244] p-5 shadow-[var(--shadow-card)] gx-card-hover">
                   <div className="flex items-center justify-between">
-                    <span className="font-heading text-xs font-extrabold tracking-widest text-[#D0CCD8]">
+                    <span className="font-heading text-xs font-bold tracking-widest text-[#C8D4E6]">
                       STEP {step.number}
                     </span>
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-primary text-white">
                       <DynamicIcon name={step.icon} className="h-4 w-4" />
                     </span>
                   </div>
-                  <h3 className="mt-3.5 text-[19px] font-extrabold text-white">{step.title}</h3>
+                  <h3 className="mt-3.5 text-[19px] font-bold text-white">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-body-muted">{step.description}</p>
                 </div>
                 {idx < C2C_PROCESS_STEPS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#200142] text-[#D0CCD8] shadow-sm md:flex"
+                    className="pointer-events-none absolute top-1/2 -right-3 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#0E2244] text-[#C8D4E6] shadow-sm md:flex"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -524,8 +525,8 @@ export default function CampusToCorporatePage() {
       <section className="bg-transparent py-12 sm:py-14 lg:py-16">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Delivery Modes</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Delivery Modes</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               Flexible Training Formats
             </h2>
           </div>
@@ -534,7 +535,7 @@ export default function CampusToCorporatePage() {
             {C2C_FORMATS.map((fmt) => (
               <article
                 key={fmt.title}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover"
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0E2244] shadow-[var(--shadow-card)] gx-card-hover"
               >
                 <div className="relative overflow-hidden">
                   <img
@@ -548,7 +549,7 @@ export default function CampusToCorporatePage() {
                   </span>
                 </div>
                 <div className="flex-1 p-5">
-                  <h3 className="text-[20px] font-extrabold text-white">{fmt.title}</h3>
+                  <h3 className="text-[20px] font-bold text-white">{fmt.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-body-muted">{fmt.description}</p>
                 </div>
               </article>
@@ -561,15 +562,15 @@ export default function CampusToCorporatePage() {
       <section className="border-t border-white/15 gx-section-alt py-12 sm:py-14">
         <div className="gx-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Why Choose Grexotix</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px] lg:text-[38px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Why Choose Grexotix</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px] lg:text-[38px]">
               More Than Training
             </h2>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {C2C_BENEFITS.map((ben) => (
-              <div key={ben.title} className="rounded-xl border border-white/15 bg-[#200142] p-5 shadow-[var(--shadow-card)] gx-card-hover">
+              <div key={ben.title} className="rounded-xl border border-white/15 bg-[#0E2244] p-5 shadow-[var(--shadow-card)] gx-card-hover">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-white">
                   <DynamicIcon name={ben.icon} className="h-5 w-5" />
                 </span>
@@ -582,28 +583,25 @@ export default function CampusToCorporatePage() {
       </section>
 
       {/* INLINE TRAINING PROPOSAL ENQUIRY FORM */}
-      <section id="proposal-form" className="scroll-mt-20 border-t border-white/15 bg-[#200142] py-12 sm:py-14 lg:py-16">
+      <section id="proposal-form" className="scroll-mt-20 border-t border-white/15 bg-[#0E2244] py-12 sm:py-14 lg:py-16">
         <div className="gx-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="text-sm font-bold tracking-[0.14em] text-orange-cta uppercase">Partner With Grexotix</p>
-            <h2 className="mt-1.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px]">
+            <p className="text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">Partner With Grexotix</p>
+            <h2 className="mt-1.5 text-[26px] leading-tight font-bold text-white sm:text-[32px]">
               Plan Your Next Campus or Team Program
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-body-muted sm:text-[17px]">
               Share your audience, preferred modules, and tentative schedule. Our training team will prepare a
               customized syllabus and transparent proposal.
             </p>
-            <ul className="mt-5 space-y-2.5 text-[15px] text-white">
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] text-[#C8D4E6] marker:text-[#F2C230]">
               {[
                 'Custom durations from 1-day seminars to 40-hour bootcamps',
                 'Optional pre- and post-training assessments & scorecards',
                 'Completion certificates & placement mock feedback',
                 'Delivered across India & virtual global cohorts',
               ].map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-                  <span>{pt}</span>
-                </li>
+                <li key={pt}>{pt}</li>
               ))}
             </ul>
           </div>

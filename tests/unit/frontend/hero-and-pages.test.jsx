@@ -56,7 +56,7 @@ describe('DigitalStudioHero', () => {
 });
 
 describe('HomePage refinements', () => {
-  test('applies updated copy, removes unwanted homepage sections, and renders 3-logo client carousel', () => {
+  test('applies updated copy, removes unwanted homepage sections, and renders 5-logo desktop client carousel', () => {
     renderWithRouter(<HomePage />);
     expect(screen.getByRole('heading', { name: /holistic skill development from school to corporate teams/i })).toBeInTheDocument();
     expect(screen.queryByText(/pre-kg/i)).not.toBeInTheDocument();
@@ -156,9 +156,10 @@ describe('New pages: Our Achievement, VSR, Client Testimonials, Our Network', ()
     expect(screen.queryByRole('button', { name: /next client logos/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/astralcode/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/it infostar/i)).not.toBeInTheDocument();
-    expect(screen.getByAltText('Tally Globe')).toBeInTheDocument();
-    expect(screen.getByAltText('Omni Books')).toBeInTheDocument();
-    expect(screen.getByAltText('Mysa')).toBeInTheDocument();
+    expect(screen.getByAltText(/tally globe logo/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/omni books logo/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/mysa logo/i)).toBeInTheDocument();
+    expect(within(document.getElementById('prestigious-clients')).getAllByRole('img')).toHaveLength(24);
     ['Google', 'Microsoft', 'AWS', 'Oracle', 'Shopify'].forEach((brand) => {
       expect(screen.getByLabelText(brand)).toBeInTheDocument();
     });
@@ -213,8 +214,8 @@ describe('PageHero breadcrumbs', () => {
       />,
     );
     const nav = screen.getByRole('navigation', { name: /breadcrumb/i });
-    expect(nav.className).toMatch(/text-\[12\.5px\]/);
-    expect(nav.className).toMatch(/sm:text-\[13\.5px\]/);
+    expect(nav.className).toMatch(/text-\[13px\]/);
+    expect(nav.className).toMatch(/sm:text-\[14px\]/);
     expect(within(nav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     expect(within(nav).queryByText('Education & Training')).not.toBeInTheDocument();
     expect(within(nav).getByText('Campus to Corporate')).toHaveAttribute('aria-current', 'page');
@@ -246,7 +247,7 @@ describe('CampusToCorporatePage', () => {
 });
 
 describe('ServiceDetailPage & Innovation Lab research images', () => {
-  test('ServiceDetailPage places Appointment Form in sidebar above bottom Other Services section with no duplicate forms', () => {
+  test('ServiceDetailPage renders balanced 50/50 enquiry form and unique service photo above Other Services', () => {
     render(
       <MemoryRouter initialEntries={['/services/wordpress-development']}>
         <Routes>
@@ -254,13 +255,16 @@ describe('ServiceDetailPage & Innovation Lab research images', () => {
         </Routes>
       </MemoryRouter>,
     );
-    const enquiryAside = document.getElementById('service-enquiry');
+    const enquirySection = document.getElementById('service-enquiry');
     const otherServicesHeading = screen.getByRole('heading', { name: /^other services$/i });
-    expect(enquiryAside.tagName).toBe('ASIDE');
-    expect(within(enquiryAside).getByRole('heading', { name: /enquire about wordpress development/i })).toBeInTheDocument();
+    expect(enquirySection.tagName).toBe('SECTION');
+    expect(within(enquirySection).getByRole('heading', { name: /enquire about wordpress development/i })).toBeInTheDocument();
+    expect(within(enquirySection).getByRole('img', { name: /responsive wordpress website design/i })).toHaveAttribute(
+      'src',
+      expect.stringContaining('/images/services/wordpress-development.jpg'),
+    );
     expect(document.querySelectorAll('form')).toHaveLength(1);
-    // Appointment Form appears before Other Services in document order
-    expect(enquiryAside.compareDocumentPosition(otherServicesHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(enquirySection.compareDocumentPosition(otherServicesHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   test('EducationResearchPage and TechnologyResearchPage render distinct photographs with descriptive alt text', () => {

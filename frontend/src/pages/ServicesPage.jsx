@@ -28,7 +28,7 @@ const SERVICE_CATEGORIES = [
 
 export default function ServicesPage() {
   return (
-    <div className="gx-purple-page text-white">
+    <div className="gx-blue-page text-white">
       <Seo
         title="Services — IT Services, Education & Training & Consulting"
         description="Explore Grexotix primary service pillars: IT Services, Education & Training, and Strategic Consulting."
@@ -53,16 +53,16 @@ export default function ServicesPage() {
             return (
               <div
                 key={category.title}
-                className="gx-purple-card gx-card-hover flex flex-col justify-between rounded-2xl p-8"
+                className="gx-blue-card gx-card-hover flex flex-col justify-between rounded-2xl p-8"
               >
                 <div>
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-[#C8D4E6]">
                     <Icon className="h-7 w-7" aria-hidden="true" />
                   </span>
-                  <h2 className="mt-6 text-[24px] font-extrabold text-white sm:text-[28px]">
+                  <h2 className="mt-6 text-[24px] font-bold text-white sm:text-[28px]">
                     {category.title}
                   </h2>
-                  <p className="mt-3 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
+                  <p className="mt-3 text-[16px] leading-relaxed text-[#C8D4E6] sm:text-[17.5px]">
                     {category.desc}
                   </p>
                 </div>
@@ -70,7 +70,7 @@ export default function ServicesPage() {
                 <div className="mt-8">
                   <Link
                     to={category.to}
-                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0E2244] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#142D57]"
                   >
                     Explore More
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

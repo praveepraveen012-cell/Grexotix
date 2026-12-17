@@ -35,7 +35,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageLoader() {
   return (
-    <div className="gx-purple-gradient flex min-h-[55vh] items-center justify-center" role="status" aria-label="Loading page">
+    <div className="gx-blue-gradient flex min-h-[55vh] items-center justify-center" role="status" aria-label="Loading page">
       <div className="h-9 w-9 animate-spin rounded-full border-3 border-white/20 border-t-white" />
     </div>
   );

@@ -83,8 +83,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/15 bg-[#060024] text-[#D0CCD8]">
-      <div className="border-b border-white/15">
+    <footer className="border-t border-[#1F3B68] bg-[#061124] text-[#C8D4E6]">
+      <div className="border-b border-[#1F3B68]">
         <div className="gx-container grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
           {/* Col 1: Brand Logo + Intro + Tagline + Social Icons */}
           <div className="lg:col-span-4">
@@ -102,11 +102,11 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[#D0CCD8]">
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[#C8D4E6]">
               {SITE.legalName} blends technology, education, consulting, and R&amp;D innovation to help businesses grow,
               institutions excel, and learners become future-ready across India and 10 countries.
             </p>
-            <p className="mt-4 font-heading text-[12.5px] font-bold tracking-[0.06em] text-white uppercase">
+            <p className="mt-4 font-heading text-[12.5px] font-bold tracking-[0.06em] text-[#F2C230] uppercase">
               {SITE.tagline}
             </p>
 
@@ -120,7 +120,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#200142] transition-colors duration-200 ${colorClass} ${hoverClass}`}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1F3B68] bg-[#0E2244] transition-colors duration-200 ${colorClass} ${hoverClass}`}
                 >
                   <Icon className="h-4.5 w-4.5" />
                 </a>
@@ -136,7 +136,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-[15px]">
               {QUICK_LINKS.map(([label, to]) => (
                 <li key={to}>
-                  <Link to={to} className="gx-footer-link inline-block text-[#D0CCD8] hover:text-white">
+                  <Link to={to} className="gx-footer-link inline-block text-[#C8D4E6] hover:text-[#F2C230]">
                     {label}
                   </Link>
                 </li>
@@ -154,9 +154,9 @@ export default function Footer() {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="gx-footer-link inline-flex items-center gap-2 text-[#D0CCD8] hover:text-white"
+                    className="gx-footer-link inline-flex items-center gap-2 text-[#C8D4E6] hover:text-[#F2C230]"
                   >
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#F2C230]" aria-hidden="true" />
                     <span>{label}</span>
                   </Link>
                 </li>
@@ -172,30 +172,30 @@ export default function Footer() {
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
               {EDUCATION_AND_SUPPORT_LINKS.map(([label, to]) => (
                 <li key={to}>
-                  <Link to={to} className="gx-footer-link inline-block text-[#D0CCD8] hover:text-white">
+                  <Link to={to} className="gx-footer-link inline-block text-[#C8D4E6] hover:text-[#F2C230]">
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 space-y-3 text-[14.5px] text-[#D0CCD8]">
+            <div className="mt-5 space-y-3 text-[14.5px] text-[#C8D4E6]">
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2C230]" aria-hidden="true" />
                 <span>
                   {SITE.address.line1} {SITE.address.line2} {SITE.address.line3}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <a href={SITE.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-white">
-                  <Phone className="h-4 w-4 text-white" aria-hidden="true" />
+                <a href={SITE.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-[#F2C230]">
+                  <Phone className="h-4 w-4 text-[#F2C230]" aria-hidden="true" />
                   <span>{SITE.phoneDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${SITE.emailPrimary}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#F2C230]"
                 >
-                  <Mail className="h-4 w-4 text-white" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#F2C230]" aria-hidden="true" />
                   <span>{SITE.emailPrimary}</span>
                 </a>
               </div>
@@ -217,7 +217,7 @@ export default function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#200142] px-4 py-2.5 text-[15px] text-white placeholder:text-[#D0CCD8]/65 transition-colors focus:border-white focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-[#1F3B68] bg-[#0E2244] px-4 py-2.5 text-[15px] text-white placeholder:text-[#C8D4E6]/65 transition-colors focus:border-[#F2C230] focus:outline-none"
                 />
                 <input
                   type="text"
@@ -231,7 +231,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={status.state === 'loading'}
-                  className="gx-btn-hover inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-[#200142] px-5 py-2.5 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#2C0657] disabled:opacity-60"
+                  className="gx-btn-hover inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#D9383A] px-5 py-2.5 font-heading text-[15px] font-bold text-white hover:bg-[#BD2D2F] disabled:opacity-60"
                 >
                   {status.state === 'loading' ? '...' : 'Subscribe'}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -272,18 +272,20 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="gx-container flex flex-col items-center justify-between gap-3 py-5 text-center text-[13.5px] text-[#D0CCD8] sm:flex-row sm:px-14 sm:text-left">
-        <p>© {new Date().getFullYear()} {SITE.legalName}. All Rights Reserved.</p>
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <Link to="/privacy-policy" className="transition-colors hover:text-white">
-            Privacy Policy
-          </Link>
-          <Link to="/terms-conditions" className="transition-colors hover:text-white">
-            Terms of Use
-          </Link>
-          <Link to="/contact-us" className="transition-colors hover:text-white">
-            Contact Us
-          </Link>
+      <div className="gx-container py-5">
+        <div className="flex flex-col items-center justify-between gap-3 text-center text-[13.5px] text-[#C8D4E6] sm:flex-row sm:px-14 sm:text-left">
+          <p>© {new Date().getFullYear()} {SITE.legalName}. All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link to="/privacy-policy" className="transition-colors hover:text-[#F2C230]">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-conditions" className="transition-colors hover:text-[#F2C230]">
+              Terms of Use
+            </Link>
+            <Link to="/contact-us" className="transition-colors hover:text-[#F2C230]">
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

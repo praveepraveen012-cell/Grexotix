@@ -112,5 +112,5 @@ export function TechBrandLogo({ brand }) {
       </span>
     );
   }
-  return <span className="font-heading font-bold text-[#200142]">{brand}</span>;
+  return <span className="font-heading font-bold text-[#08162E]">{brand}</span>;
 }

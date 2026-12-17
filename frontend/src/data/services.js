@@ -2,6 +2,8 @@ export const SERVICES_LIST = [
   {
     slug: 'it-services',
     title: 'IT Services',
+    image: '/images/services/it-services.jpg',
+    imageAlt: 'IT systems engineer configuring enterprise server rack cabling and security monitoring displays',
     shortDesc: 'End-to-end IT solutions spanning web, mobile, UI/UX, SaaS, e-commerce, branding, and security infrastructure.',
     category: 'Core Technology',
     icon: 'Server',
@@ -20,6 +22,8 @@ export const SERVICES_LIST = [
   {
     slug: 'web-development',
     title: 'Web Development',
+    image: '/images/services/web-development.jpg',
+    imageAlt: 'Software developers collaborating on responsive web application engineering across dual monitors',
     shortDesc: 'Custom websites, business portals, CMS platforms, and scalable web applications engineered for conversion.',
     category: 'Engineering',
     icon: 'Globe',
@@ -38,6 +42,8 @@ export const SERVICES_LIST = [
   {
     slug: 'wordpress-development',
     title: 'WordPress Development',
+    image: '/images/services/wordpress-development.jpg',
+    imageAlt: 'Responsive WordPress website design and editorial layout workspace on desktop and mobile screens',
     shortDesc: 'Fast-loading, SEO-optimized custom WordPress websites and ongoing WordPress management.',
     category: 'Web & CMS',
     icon: 'Layout',
@@ -56,6 +62,8 @@ export const SERVICES_LIST = [
   {
     slug: 'e-commerce-development',
     title: 'E-Commerce Development',
+    image: '/images/services/e-commerce-development.jpg',
+    imageAlt: 'Modern e-commerce storefront studio featuring online checkout screen, payment terminal, and retail packaging',
     shortDesc: 'High-performance online stores on WooCommerce, Shopify, and custom stacks designed to maximize sales.',
     category: 'Commerce',
     icon: 'ShoppingBag',
@@ -74,6 +82,8 @@ export const SERVICES_LIST = [
   {
     slug: 'ui-ux-designing',
     title: 'UX Design',
+    image: '/images/services/ui-ux-designing.jpg',
+    imageAlt: 'UX designer sketching mobile wireframes and user-journey flows in a modern studio',
     shortDesc: 'Research-led UX strategy, information architecture, wireframing, and product usability testing.',
     category: 'Design',
     icon: 'Compass',
@@ -92,6 +102,8 @@ export const SERVICES_LIST = [
   {
     slug: 'interface-design',
     title: 'Interface Design',
+    image: '/images/services/interface-design.jpg',
+    imageAlt: 'Interface designer calibrating a digital design system component library and colour palette',
     shortDesc: 'Engaging, brand-consistent user interfaces crafted for web apps, mobile devices, tablets, and kiosks.',
     category: 'Design',
     icon: 'Palette',
@@ -110,6 +122,8 @@ export const SERVICES_LIST = [
   {
     slug: 'mobile-apps',
     title: 'Mobile Apps',
+    image: '/images/services/mobile-apps.jpg',
+    imageAlt: 'Engineer testing a native mobile application interface on smartphones beside a development laptop',
     shortDesc: 'Robust Android, iOS, React Native, and Flutter applications built for performance and scale.',
     category: 'Engineering',
     icon: 'Smartphone',
@@ -128,6 +142,8 @@ export const SERVICES_LIST = [
   {
     slug: 'saas-development',
     title: 'SaaS Development',
+    image: '/images/services/saas-development.jpg',
+    imageAlt: 'Product engineering team reviewing cloud SaaS analytics dashboards around a conference table',
     shortDesc: 'Secure, scalable, multi-tenant cloud SaaS applications from architecture through launch and growth.',
     category: 'Cloud & Product',
     icon: 'Cloud',
@@ -146,6 +162,8 @@ export const SERVICES_LIST = [
   {
     slug: 'full-stack-development',
     title: 'Full Stack Development',
+    image: '/images/services/full-stack-development.jpg',
+    imageAlt: 'Full-stack developer building backend APIs, database schema, and frontend web interfaces',
     shortDesc: 'End-to-end frontend, backend, database, and cloud engineering for modern web and mobile systems.',
     category: 'Engineering',
     icon: 'Layers',
@@ -164,6 +182,8 @@ export const SERVICES_LIST = [
   {
     slug: 'software-development',
     title: 'Software Development',
+    image: '/images/services/software-development.jpg',
+    imageAlt: 'Software architect mapping enterprise system architecture beside an engineer coding on a laptop',
     shortDesc: 'Custom web, desktop, and API software systems engineered with agile delivery and SLA support.',
     category: 'Engineering',
     icon: 'Code2',
@@ -182,6 +202,8 @@ export const SERVICES_LIST = [
   {
     slug: 'digital-marketing',
     title: 'Digital Marketing',
+    image: '/images/services/digital-marketing.jpg',
+    imageAlt: 'Digital marketing strategist analyzing SEO rankings and campaign performance dashboards',
     shortDesc: 'ROI-driven SEO, Meta Ads, Google Ads, LinkedIn marketing, and lead-generation frameworks.',
     category: 'Growth',
     icon: 'TrendingUp',
@@ -200,6 +222,8 @@ export const SERVICES_LIST = [
   {
     slug: 'social-media-marketing',
     title: 'Social Media Marketing',
+    image: '/images/services/social-media-marketing.jpg',
+    imageAlt: 'Creative content production studio filming social media reels and reviewing mobile video frames',
     shortDesc: 'Creative reels, content calendars, paid social campaigns, and community-driven brand growth.',
     category: 'Growth',
     icon: 'Share2',
@@ -218,6 +242,8 @@ export const SERVICES_LIST = [
   {
     slug: 'branding',
     title: 'Branding',
+    image: '/images/services/branding.jpg',
+    imageAlt: 'Brand designer workspace featuring stationery mockups, swatch book, and typography specimen sheets',
     shortDesc: 'Memorable logo systems, brand identity, marketing collateral, print design, and explainer videos.',
     category: 'Design',
     icon: 'Sparkles',

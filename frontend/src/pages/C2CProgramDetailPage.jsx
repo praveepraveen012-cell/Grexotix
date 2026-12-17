@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Target, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Target, Users } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
@@ -58,16 +58,16 @@ export default function C2CProgramDetailPage() {
           {/* Main Content */}
           <div className="space-y-10 lg:col-span-7">
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">Program Objective</h2>
+              <h2 className="text-xl font-bold text-white sm:text-2xl">Program Objective</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-body">{program.objective}</p>
             </div>
 
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">Key Modules</h2>
+              <h2 className="text-xl font-bold text-white sm:text-2xl">Key Modules</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {program.keyModules.map((mod, idx) => (
                   <div key={mod.title} className="rounded-xl border border-white/15 bg-white/[0.045] p-5">
-                    <span className="font-heading text-xs font-extrabold text-[#D0CCD8]">
+                    <span className="font-heading text-xs font-bold text-[#C8D4E6]">
                       MODULE {String(idx + 1).padStart(2, '0')}
                     </span>
                     <h3 className="mt-1.5 text-base font-bold text-white">{mod.title}</h3>
@@ -78,12 +78,11 @@ export default function C2CProgramDetailPage() {
             </div>
 
             <div>
-              <h2 className="text-xl font-extrabold text-white sm:text-2xl">What You Will Learn</h2>
-              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <h2 className="text-xl font-bold text-white sm:text-2xl">What You Will Learn</h2>
+              <ul className="mt-4 grid list-disc grid-cols-1 gap-x-6 gap-y-2.5 pl-5 marker:text-[#F2C230] sm:grid-cols-2">
                 {program.whatYouLearn.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-body">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-                    <span>{item}</span>
+                  <li key={item} className="text-sm text-body">
+                    {item}
                   </li>
                 ))}
               </ul>
@@ -91,7 +90,7 @@ export default function C2CProgramDetailPage() {
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-white uppercase">
-                <Target className="h-4 w-4 text-[#D0CCD8]" aria-hidden="true" />
+                <Target className="h-4 w-4 text-[#C8D4E6]" aria-hidden="true" />
                 Expected Learning Outcomes
               </div>
               <p className="mt-2.5 text-[15px] font-medium leading-relaxed text-white">{program.outcome}</p>
@@ -104,14 +103,14 @@ export default function C2CProgramDetailPage() {
               <h3 className="text-sm font-bold tracking-wider text-white uppercase">Program Snapshot</h3>
               <dl className="mt-4 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#C8D4E6]" aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-white">Target Audience</dt>
                     <dd className="mt-0.5 text-body-muted">{program.targetAudience}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C8D4E6]" aria-hidden="true" />
                   <div>
                     <dt className="font-semibold text-white">Format &amp; Duration</dt>
                     <dd className="mt-0.5 text-body-muted">{program.format}</dd>
@@ -125,7 +124,7 @@ export default function C2CProgramDetailPage() {
                   {program.highlights.map((h) => (
                     <span
                       key={h}
-                      className="rounded-full border border-white/15 bg-[#200142] px-3 py-1 text-xs font-medium text-white"
+                      className="rounded-full border border-white/15 bg-[#0E2244] px-3 py-1 text-xs font-medium text-white"
                     >
                       {h}
                     </span>
@@ -135,7 +134,7 @@ export default function C2CProgramDetailPage() {
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-xl border border-white/15 bg-[#200142] p-6">
+              <div className="rounded-xl border border-white/15 bg-[#0E2244] p-6">
                 <h3 className="text-sm font-bold tracking-wider text-white uppercase">Related Programs</h3>
                 <ul className="mt-4 space-y-3">
                   {related.map((rel) => (

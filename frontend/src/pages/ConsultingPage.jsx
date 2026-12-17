@@ -1,4 +1,3 @@
-import { CheckCircle2 } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageHero from '../components/ui/PageHero';
 import Button from '../components/ui/Button';
@@ -39,17 +38,14 @@ export default function ConsultingPage() {
                   <DynamicIcon name={cp.icon} className="h-6 w-6" />
                 </span>
                 <div>
-                  <h2 className="text-xl font-extrabold text-white">{cp.title}</h2>
-                  <p className="text-xs font-semibold tracking-wider text-[#D0CCD8] uppercase">{cp.subtitle}</p>
+                  <h2 className="text-xl font-bold text-white">{cp.title}</h2>
+                  <p className="text-xs font-semibold tracking-wider text-[#C8D4E6] uppercase">{cp.subtitle}</p>
                 </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-body">{cp.description}</p>
-              <ul className="mt-5 space-y-2 text-sm text-white">
+              <ul className="mt-5 list-disc space-y-2 pl-5 text-sm text-white marker:text-[#F2C230]">
                 {cp.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
               <p className="mt-5 border-t border-white/15 pt-4 text-sm font-medium text-white">{cp.closing}</p>
@@ -60,11 +56,11 @@ export default function ConsultingPage() {
 
       <section className="border-y border-white/15 gx-section-alt py-16">
         <div className="gx-container">
-          <h2 className="text-center text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">Our 4-Step Consulting Methodology</h2>
+          <h2 className="text-center text-[26px] leading-tight font-bold text-white sm:text-[34px]">Our 4-Step Consulting Methodology</h2>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CONSULTING_METHODOLOGY.map((m) => (
-              <div key={m.step} className="rounded-xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover">
-                <span className="font-heading text-2xl font-extrabold text-[#D0CCD8]">{m.step}</span>
+              <div key={m.step} className="rounded-xl border border-white/15 bg-[#0E2244] p-6 shadow-[var(--shadow-card)] gx-card-hover">
+                <span className="font-heading text-2xl font-bold text-[#C8D4E6]">{m.step}</span>
                 <h3 className="mt-2 text-lg font-bold text-white">{m.title}</h3>
                 <p className="mt-2 text-sm text-body-muted">{m.desc}</p>
               </div>

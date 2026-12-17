@@ -102,10 +102,10 @@ export default function EnquiryForm({
   };
 
   return (
-    <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
-      <div className="mb-6">
-        <h2 className="text-[24px] font-extrabold text-white sm:text-[28px]">{title}</h2>
-        <p className="mt-1.5 text-[16px] text-[#D0CCD8] sm:text-[17px]">{subtitle}</p>
+    <div className={`gx-blue-card rounded-2xl ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'}`}>
+      <div className={compact ? 'mb-4' : 'mb-6'}>
+        <h2 className={`${compact ? 'text-[22px] sm:text-[24px]' : 'text-[24px] sm:text-[28px]'} font-bold text-white`}>{title}</h2>
+        <p className={`mt-1 text-[#C8D4E6] ${compact ? 'text-[14.5px] sm:text-[15.5px]' : 'text-[16px] sm:text-[17px]'}`}>{subtitle}</p>
       </div>
 
       {state.status === 'success' && (
@@ -132,7 +132,7 @@ export default function EnquiryForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-3' : 'space-y-4'}>
         <input
           type="text"
           name="website"
@@ -144,7 +144,7 @@ export default function EnquiryForm({
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? 'gap-3' : 'gap-4'}`}>
           <div>
             <label htmlFor="enq-fullName" className={LABEL_CLASS}>Full Name *</label>
             <input
@@ -250,7 +250,7 @@ export default function EnquiryForm({
           <label htmlFor="enq-message" className={LABEL_CLASS}>Message *</label>
           <textarea
             id="enq-message"
-            rows={4}
+            rows={compact ? 3 : 4}
             required
             value={form.message}
             onChange={(e) => update('message', e.target.value)}

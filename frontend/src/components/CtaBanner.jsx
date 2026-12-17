@@ -11,18 +11,18 @@ export default function CtaBanner({
   secondaryTo = '/services',
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-white/15 bg-[#060024]/55 py-14 text-white sm:py-16 lg:py-18">
+    <section className="relative overflow-hidden border-t border-[#1F3B68] bg-[#061124] py-14 text-white sm:py-16 lg:py-18">
       <div className="gx-container relative text-center">
         {eyebrow && (
-          <p className="mb-2.5 font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+          <p className="mb-2.5 font-heading text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">
             {eyebrow}
           </p>
         )}
-        <h2 className="mx-auto max-w-3xl text-[26px] leading-tight font-extrabold tracking-tight text-white sm:text-[32px] lg:text-[38px]">
+        <h2 className="mx-auto max-w-3xl text-[26px] leading-tight font-bold tracking-tight text-white sm:text-[32px] lg:text-[38px]">
           {title}
         </h2>
         {description && (
-          <p className="mx-auto mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#D0CCD8] sm:text-[18px]">
+          <p className="mx-auto mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#C8D4E6] sm:text-[18px]">
             {description}
           </p>
         )}

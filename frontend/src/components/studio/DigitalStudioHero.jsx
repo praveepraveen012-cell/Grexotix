@@ -134,19 +134,19 @@ export default function DigitalStudioHero() {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="gx-purple-gradient relative overflow-hidden text-white select-none focus:outline-none"
+      className="gx-blue-gradient relative overflow-hidden text-white select-none focus:outline-none"
     >
       <div className="gx-container relative py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: Clean Brand Headline + Primary CTA (small boxed eyebrow removed per management feedback) */}
+          {/* LEFT: Clean Brand Headline + Primary CTA */}
           <div className="relative z-20 lg:col-span-6">
-            <h1 className="font-heading text-[30px] leading-[1.12] font-extrabold tracking-tight text-white sm:text-[38px] lg:text-[46px] xl:text-[48px]">
+            <h1 className="font-heading text-[30px] leading-[1.14] font-bold tracking-tight text-white sm:text-[38px] lg:text-[46px] xl:text-[48px]">
               BUILDING DIGITAL EXPERIENCES.{' '}
-              <span className="text-[#D0CCD8]">EMPOWERING BUSINESSES.</span>{' '}
+              <span className="text-[#F2C230]">EMPOWERING BUSINESSES.</span>{' '}
               CREATING THE FUTURE.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px] lg:text-[18.5px]">
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-[#C8D4E6] sm:text-[17.5px] lg:text-[18.5px]">
               From web development, creative design, and digital marketing to AI automation, product engineering, and
               education &amp; training, Grexotix transforms ideas into practical solutions.
             </p>
@@ -195,8 +195,8 @@ export default function DigitalStudioHero() {
                     aria-selected={idx === active}
                     className={`cursor-pointer rounded border px-1.5 py-1 font-heading text-[11px] font-semibold whitespace-nowrap transition-colors 2xl:px-2.5 2xl:text-[11.5px] ${
                       idx === active
-                        ? 'border-white/70 bg-[#200142] text-white'
-                        : 'border-white/15 bg-white/[0.06] text-[#D0CCD8] hover:border-white/40 hover:text-white'
+                        ? 'border-[#F2C230] bg-[#142D57] text-white'
+                        : 'border-[#1F3B68] bg-[#0B1A36] text-[#C8D4E6] hover:border-[#F2C230]/70 hover:text-white'
                     }`}
                   >
                     {s.shortLabel}
@@ -209,7 +209,7 @@ export default function DigitalStudioHero() {
                   type="button"
                   onClick={prev}
                   aria-label="Previous studio scene"
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/25 bg-white/8 text-white hover:border-white hover:bg-white/15"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-[#1F3B68] bg-[#0B1A36] text-white transition-colors hover:border-[#F2C230] hover:bg-[#142D57]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -217,7 +217,7 @@ export default function DigitalStudioHero() {
                   type="button"
                   onClick={next}
                   aria-label="Next studio scene"
-                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/25 bg-white/8 text-white hover:border-white hover:bg-white/15"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-[#1F3B68] bg-[#0B1A36] text-white transition-colors hover:border-[#F2C230] hover:bg-[#142D57]"
                 >
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -228,12 +228,12 @@ export default function DigitalStudioHero() {
       </div>
 
       {/* Company Statistics Strip */}
-      <div className="border-t border-white/15 bg-black/20">
-        <div className="gx-container grid grid-cols-2 divide-x divide-y divide-white/10 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
+      <div className="border-t border-[#1F3B68] bg-[#061124]">
+        <div className="gx-container grid grid-cols-2 divide-x divide-y divide-[#1F3B68]/70 py-3.5 text-center sm:grid-cols-4 sm:divide-y-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label} className="px-3 py-2">
-              <p className="font-heading text-2xl font-extrabold text-white sm:text-[28px]">{stat.value}</p>
-              <p className="mt-0.5 text-xs font-semibold text-[#D0CCD8] sm:text-sm">{stat.label}</p>
+              <p className="font-heading text-2xl font-bold text-[#F2C230] sm:text-[28px]">{stat.value}</p>
+              <p className="mt-0.5 text-xs font-semibold text-[#C8D4E6] sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>

@@ -3,18 +3,23 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /**
  * Homepage-exclusive horizontal client logo carousel:
- * 3 larger logos per desktop frame, 2 tablet, 1 mobile.
- * White plates keep dark-ink client logos 100% legible over the dark-purple theme.
+ * Desktop: 5 visible logos | Tablet: 3 visible logos | Mobile: 2 visible logos.
+ * Displays every approved logo with original colours and aspect ratios preserved.
  */
 export default function ClientLogoCarousel({ clients = [], label = 'Prestigious client logos' }) {
-  const [perView, setPerView] = useState(3);
+  const [perView, setPerView] = useState(() => {
+    if (typeof window === 'undefined') return 5;
+    if (window.innerWidth < 640) return 2;
+    if (window.innerWidth < 1024) return 3;
+    return 5;
+  });
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const update = () => {
-      if (window.innerWidth < 640) setPerView(1);
-      else if (window.innerWidth < 1024) setPerView(2);
-      else setPerView(3);
+      if (window.innerWidth < 640) setPerView(2);
+      else if (window.innerWidth < 1024) setPerView(3);
+      else setPerView(5);
     };
     update();
     window.addEventListener('resize', update);
@@ -35,6 +40,9 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
     pages.push(clients.slice(i * perView, i * perView + perView));
   }
 
+  const gridClass =
+    perView === 2 ? 'grid-cols-2' : perView === 3 ? 'grid-cols-3' : 'grid-cols-5';
+
   return (
     <div className="relative" aria-roledescription="carousel" aria-label={label}>
       <div className="overflow-hidden">
@@ -45,25 +53,23 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
           {pages.map((pageClients, pageIdx) => (
             <div
               key={pageIdx}
-              className={`grid w-full shrink-0 gap-5 sm:gap-6 ${
-                perView === 1 ? 'grid-cols-1' : perView === 2 ? 'grid-cols-2' : 'grid-cols-3'
-              }`}
+              className={`grid w-full shrink-0 gap-4 sm:gap-5 ${gridClass}`}
               aria-hidden={pageIdx !== index}
             >
               {pageClients.map((client) => (
                 <div
                   key={client.name}
-                  className="gx-logo-tile flex h-40 flex-col items-center justify-center rounded-xl border border-white/20 bg-white px-6 py-5 sm:h-44"
+                  className="gx-logo-tile flex h-34 flex-col items-center justify-center rounded-lg border border-[#D5DFEE] bg-white px-4 py-4 sm:h-38"
                 >
-                  <div className="flex h-22 w-full items-center justify-center sm:h-24">
+                  <div className="flex h-16 w-full items-center justify-center sm:h-20">
                     <img
                       src={client.logo}
-                      alt={client.name}
-                      className="max-h-20 max-w-full object-contain sm:max-h-24"
-                      loading="eager"
+                      alt={`${client.name} logo`}
+                      className="max-h-14 max-w-full object-contain sm:max-h-18"
+                      loading={pageIdx === 0 ? 'eager' : 'lazy'}
                     />
                   </div>
-                  <p className="mt-2.5 text-center font-heading text-[13.5px] font-semibold text-[#200142]">
+                  <p className="mt-2 truncate w-full text-center font-heading text-[12.5px] font-semibold text-[#08162E] sm:text-[13px]">
                     {client.name}
                   </p>
                 </div>
@@ -74,17 +80,17 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
       </div>
 
       {totalPages > 1 && (
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="font-heading text-[14px] font-semibold text-[#D0CCD8]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-heading text-[14px] font-medium text-[#C8D4E6]">
             Showing {index * perView + 1}–{Math.min((index + 1) * perView, clients.length)} of {clients.length}
           </p>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2" aria-label="Slide controls">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous client logos"
-              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-[#200142] text-white hover:border-white/45 hover:bg-[#2C0657]"
+              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#2A4B7C] bg-[#0E2244] text-white hover:border-[#F2C230] hover:bg-[#142D57] hover:text-[#F2C230]"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -92,7 +98,7 @@ export default function ClientLogoCarousel({ clients = [], label = 'Prestigious 
               type="button"
               onClick={goNext}
               aria-label="Next client logos"
-              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-[#200142] text-white hover:border-white/45 hover:bg-[#2C0657]"
+              className="gx-btn-hover inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#2A4B7C] bg-[#0E2244] text-white hover:border-[#F2C230] hover:bg-[#142D57] hover:text-[#F2C230]"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

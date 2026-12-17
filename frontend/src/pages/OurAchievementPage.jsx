@@ -9,7 +9,7 @@ const AWARD_URL = 'https://www.corporatevision-news.com/winners/grexotix-edutech
 
 export default function OurAchievementPage() {
   return (
-    <div className="gx-purple-page text-white">
+    <div className="gx-blue-page text-white">
       <Seo
         title="Our Achievement — Media Innovator Awards 2026 & Milestones"
         description="Explore verified milestones and the Media Innovator Awards 2026 recognition listing for Grexotix Edutech LLP on Corporate Vision News."
@@ -25,20 +25,20 @@ export default function OurAchievementPage() {
       <section className="py-12 sm:py-16">
         <div className="gx-container">
           <div className="max-w-2xl">
-            <h2 className="text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
+            <h2 className="text-[26px] leading-tight font-bold text-white sm:text-[34px]">
               Verified Milestones
             </h2>
-            <p className="mt-2.5 text-[16px] text-[#D0CCD8] sm:text-[18px]">
+            <p className="mt-2.5 text-[16px] text-[#C8D4E6] sm:text-[18px]">
               Built steadily since 2024 on combined team expertise in software, marketing, and education.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SITE.stats.map((stat) => (
-              <div key={stat.label} className="gx-purple-card gx-card-hover rounded-2xl p-6">
-                <p className="font-heading text-3xl font-extrabold text-[#D0CCD8] sm:text-4xl">{stat.value}</p>
+              <div key={stat.label} className="gx-blue-card gx-card-hover rounded-2xl p-6">
+                <p className="font-heading text-3xl font-bold text-[#C8D4E6] sm:text-4xl">{stat.value}</p>
                 <p className="mt-2 font-heading text-[17px] font-bold text-white">{stat.label}</p>
-                <p className="mt-1.5 text-[15px] text-[#D0CCD8]">{stat.detail}</p>
+                <p className="mt-1.5 text-[15px] text-[#C8D4E6]">{stat.detail}</p>
               </div>
             ))}
           </div>
@@ -48,28 +48,28 @@ export default function OurAchievementPage() {
       {/* Media Innovator Awards 2026 Recognition */}
       <section id="media-innovator-awards-2026" className="gx-section-alt py-12 sm:py-16">
         <div className="gx-container">
-          <div className="gx-purple-card rounded-2xl p-7 sm:p-10 lg:p-12">
+          <div className="gx-blue-card rounded-2xl p-7 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="flex flex-col items-center justify-center rounded-xl border border-white/15 bg-black/30 p-8 text-center">
-                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
+                  <span className="inline-flex h-16 w-16 items-center justify-center rounded-xl bg-white/10 text-[#C8D4E6]">
                     <Award className="h-9 w-9" aria-hidden="true" />
                   </span>
-                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+                  <p className="mt-4 font-heading text-xs font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">
                     Corporate Vision News
                   </p>
-                  <p className="mt-1.5 font-heading text-xl font-extrabold text-white">
+                  <p className="mt-1.5 font-heading text-xl font-bold text-white">
                     Media Innovator Awards 2026
                   </p>
-                  <p className="mt-1 text-xs text-[#D0CCD8]">Grexotix Edutech LLP</p>
+                  <p className="mt-1 text-xs text-[#C8D4E6]">Grexotix Edutech LLP</p>
                 </div>
               </div>
 
               <div className="lg:col-span-8">
-                <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+                <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">
                   Award Recognition
                 </p>
-                <h2 className="mt-2 text-[26px] leading-tight font-extrabold text-white sm:text-[34px]">
+                <h2 className="mt-2 text-[26px] leading-tight font-bold text-white sm:text-[34px]">
                   <a
                     href={AWARD_URL}
                     target="_blank"
@@ -77,7 +77,7 @@ export default function OurAchievementPage() {
                     className="inline-flex flex-wrap items-center gap-2.5 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     <span>Media Innovator Awards 2026</span>
-                    <ExternalLink className="h-6 w-6 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+                    <ExternalLink className="h-6 w-6 shrink-0 text-[#C8D4E6]" aria-hidden="true" />
                   </a>
                 </h2>
                 <p className="mt-4 text-[16.5px] leading-relaxed text-white/90 sm:text-[18px]">
@@ -92,7 +92,7 @@ export default function OurAchievementPage() {
                     href={AWARD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#200142] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#2C0657]"
+                    className="gx-btn-hover inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0E2244] px-5 py-3 font-heading text-[15px] font-bold text-white hover:border-white/45 hover:bg-[#142D57]"
                   >
                     View Official Listing
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import Button from './ui/Button';
 
 export default function ProgramQuickModal({ program, category, onClose }) {
@@ -24,14 +24,14 @@ export default function ProgramQuickModal({ program, category, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060024]/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061124]/70 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="c2c-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-2xl sm:p-8"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0E2244] p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -49,18 +49,18 @@ export default function ProgramQuickModal({ program, category, onClose }) {
             {category.title}
           </span>
         )}
-        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-extrabold text-white">
+        <h3 id="c2c-modal-title" className="mt-3 pr-8 text-2xl font-bold text-white">
           {program.name}
         </h3>
 
         <div className="mt-5 space-y-5 text-sm leading-relaxed text-body">
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Objective</h4>
+            <h4 className="text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">Objective</h4>
             <p className="mt-1.5">{program.objective}</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Key Modules</h4>
+            <h4 className="text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">Key Modules</h4>
             <ul className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {program.keyModules.map((mod) => (
                 <li key={mod.title} className="rounded-lg border border-white/15 bg-white/[0.045] p-3">
@@ -71,16 +71,13 @@ export default function ProgramQuickModal({ program, category, onClose }) {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-white/20 bg-white/10 p-4">
-            <h4 className="text-xs font-bold tracking-wider text-white uppercase">Expected Learning Outcome</h4>
-            <p className="mt-1.5 flex items-start gap-2 text-white">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
-              <span>{program.outcome}</span>
-            </p>
+          <div className="rounded-xl border border-[#2D5087] bg-[#0B1A36] p-4">
+            <h4 className="text-xs font-bold tracking-wider text-[#F2C230] uppercase">Expected Learning Outcome</h4>
+            <p className="mt-1.5 text-white">{program.outcome}</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-[#D0CCD8] uppercase">Target Audience</h4>
+            <h4 className="text-xs font-bold tracking-wider text-[#C8D4E6] uppercase">Target Audience</h4>
             <p className="mt-1">{program.targetAudience}</p>
           </div>
         </div>

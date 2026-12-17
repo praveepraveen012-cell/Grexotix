@@ -132,13 +132,13 @@ export default function RegisterEventsPage() {
 
       <section className="gx-section-alt py-12 sm:py-14">
         <div className="gx-container max-w-4xl">
-          <div className="rounded-2xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
-            <h2 className="text-2xl font-extrabold text-white">Event / Training / Workshop Registration Form</h2>
+          <div className="rounded-2xl border border-white/15 bg-[#0E2244] p-6 shadow-[var(--shadow-card)] gx-card-hover sm:p-9">
+            <h2 className="text-2xl font-bold text-white">Event / Training / Workshop Registration Form</h2>
             <p className="mt-1.5 text-sm text-body-muted">Fields marked with * are required.</p>
 
             {state.status === 'success' && (
               <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
                 <div>
                   <p className="font-bold">Registration Received</p>
                   <p className="mt-1 text-sm">{state.message}</p>
@@ -238,7 +238,7 @@ export default function RegisterEventsPage() {
                         type="button"
                         onClick={() => toggleCategory(cat)}
                         className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                          active ? 'border-white/60 bg-[#2C0657] text-white' : 'border-white/15 bg-[#200142] text-white hover:border-white/40'
+                          active ? 'border-white/60 bg-[#142D57] text-white' : 'border-white/15 bg-[#0E2244] text-white hover:border-white/40'
                         }`}
                       >
                         {cat}
@@ -273,7 +273,7 @@ export default function RegisterEventsPage() {
                   />
                   <span>
                     I agree to the{' '}
-                    <Link to="/terms-conditions" className="font-semibold text-[#D0CCD8] underline">
+                    <Link to="/terms-conditions" className="font-semibold text-[#C8D4E6] underline">
                       Terms &amp; Conditions
                     </Link>
                     . *

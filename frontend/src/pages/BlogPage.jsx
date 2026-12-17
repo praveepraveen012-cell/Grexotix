@@ -27,7 +27,7 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#200142] shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0E2244] shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
             >
               <img
                 src={post.image}
@@ -47,11 +47,11 @@ export default function BlogPage() {
                     {post.readTime}
                   </span>
                 </div>
-                <h2 className="mt-3 text-lg font-extrabold leading-snug text-white group-hover:text-white">
+                <h2 className="mt-3 text-lg font-bold leading-snug text-white group-hover:text-white">
                   {post.title}
                 </h2>
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-body-muted">{post.excerpt}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#D0CCD8]">
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#C8D4E6]">
                   Read Full Article <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>

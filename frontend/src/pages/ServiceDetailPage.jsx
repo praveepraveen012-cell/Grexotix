@@ -8,6 +8,7 @@ import EnquiryForm from '../components/EnquiryForm';
 import CtaBanner from '../components/CtaBanner';
 import NotFoundPage from './NotFoundPage';
 import { getServiceBySlug, SERVICES_LIST } from '../data/services';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -26,11 +27,12 @@ export default function ServiceDetailPage() {
   const defaultServiceOption = serviceOptionMap[service.title] || service.title;
 
   return (
-    <div className="gx-purple-page text-white">
+    <div className="gx-blue-page text-white">
       <Seo
         title={`${service.title} — Technology Services`}
         description={service.overview}
         path={`/services/${service.slug}`}
+        image={service.image}
       />
       <PageHero
         title={service.title}
@@ -48,61 +50,97 @@ export default function ServiceDetailPage() {
         }
       />
 
-      <section className="py-12 sm:py-16">
-        <div className="gx-container grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="mb-8 text-[17px] leading-relaxed text-white/90 sm:text-[18.5px]">
+      {/* What We Deliver & Core Capabilities */}
+      <section className="py-12 sm:py-14">
+        <div className="gx-container">
+          <div className="max-w-4xl">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">
+              {service.category}
+            </p>
+            <p className="mt-3 text-[17px] leading-relaxed text-white/95 sm:text-[18.5px]">
               {service.overview}
             </p>
-            <h2 className="text-[24px] font-extrabold text-white sm:text-[30px]">What We Deliver</h2>
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {service.highlights.map((h) => (
-                <div
-                  key={h.title}
-                  className="gx-purple-card gx-card-hover rounded-xl border-l-4 border-l-white/40 p-5 sm:p-6"
-                >
-                  <h3 className="text-[19px] font-bold text-white sm:text-[21px]">{h.title}</h3>
-                  <p className="mt-2 text-[15.5px] leading-relaxed text-[#D0CCD8] sm:text-[16.5px]">{h.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="gx-purple-card mt-9 rounded-2xl p-6 sm:p-8">
-              <h3 className="text-[20px] font-bold text-white sm:text-[22px]">Core Technologies &amp; Capabilities</h3>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                {service.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-white/20 bg-white/10 px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-[#D0CCD8]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <aside id="service-enquiry" className="scroll-mt-24 lg:col-span-5">
+          <h2 className="mt-9 text-[24px] font-bold text-white sm:text-[30px]">What We Deliver</h2>
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="gx-blue-card gx-card-hover rounded-xl border-l-4 border-l-[#F2C230] p-5 sm:p-6"
+              >
+                <h3 className="text-[18.5px] font-bold text-white sm:text-[20px]">{h.title}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-[#C8D4E6] sm:text-[16px]">{h.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="gx-blue-card mt-8 rounded-2xl p-6 sm:p-7">
+            <h3 className="text-[19px] font-bold text-white sm:text-[21px]">Core Technologies &amp; Capabilities</h3>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {service.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-[#2D5087] bg-[#0B1A36] px-3.5 py-1.5 font-heading text-[13.5px] font-semibold text-[#C8D4E6]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Balanced 50 / 50 Service Enquiry Form (Left) & Dedicated Service Photograph (Right) */}
+      <section
+        id="service-enquiry"
+        aria-label={`${service.title} enquiry`}
+        className="gx-section-alt scroll-mt-24 py-12 sm:py-16"
+      >
+        <div className="gx-container grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12 lg:gap-8">
+          <div className="order-1 flex flex-col justify-center lg:col-span-6">
             <EnquiryForm
+              compact
               defaultEnquiryType="Technology Services"
               defaultService={defaultServiceOption}
               sourcePage={`/services/${service.slug}`}
               title={`Enquire About ${service.title}`}
-              subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
+              subtitle="Share your goals and timeline to receive a tailored proposal from our team."
             />
-          </aside>
+          </div>
+
+          <figure className="order-2 flex flex-col overflow-hidden rounded-2xl border border-[#1F3B68] bg-[#061124] shadow-[var(--shadow-card)] lg:col-span-6">
+            <div className="gx-img-zoom-wrap flex-1">
+              <img
+                src={assetUrl(service.image)}
+                alt={service.imageAlt}
+                className="aspect-[16/10] h-full w-full object-cover object-center lg:min-h-[420px]"
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="border-t border-[#1F3B68] bg-[#0E2244] px-5 py-4">
+              <p className="font-heading text-xs font-bold tracking-[0.12em] text-[#F2C230] uppercase">
+                {service.category} · {service.title}
+              </p>
+              <p className="mt-1 text-[14.5px] leading-snug text-[#C8D4E6]">
+                {service.shortDesc}
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       {/* Complete IT Services Directory shown on /services/it-services */}
       {isItOverview && (
-        <section className="gx-section-alt py-14 sm:py-16">
+        <section className="py-14 sm:py-16">
           <div className="gx-container">
             <div className="max-w-2xl">
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">
                 Technology &amp; Digital Capabilities
               </p>
-              <h2 className="mt-2 text-[26px] font-extrabold text-white sm:text-[34px]">
+              <h2 className="mt-2 text-[26px] font-bold text-white sm:text-[34px]">
                 Our Technology &amp; Digital Services
               </h2>
             </div>
@@ -112,18 +150,18 @@ export default function ServiceDetailPage() {
                 <Link
                   key={svc.slug}
                   to={`/services/${svc.slug}`}
-                  className="gx-purple-card gx-card-hover group flex flex-col justify-between rounded-xl p-6"
+                  className="gx-blue-card gx-card-hover group flex flex-col justify-between rounded-xl p-6"
                 >
                   <div>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-[#D0CCD8] group-hover:bg-[#2C0657] group-hover:text-white">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#142D57] text-[#F2C230] transition-colors group-hover:bg-[#D9383A] group-hover:text-white">
                       <DynamicIcon name={svc.icon} className="h-5 w-5" />
                     </span>
-                    <h3 className="mt-4 text-[19px] font-bold text-white group-hover:text-white sm:text-[20px]">
+                    <h3 className="mt-4 text-[19px] font-bold text-white sm:text-[20px]">
                       {svc.title}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#D0CCD8]">{svc.shortDesc}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#C8D4E6]">{svc.shortDesc}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 font-heading text-[13.5px] font-bold text-[#D0CCD8] uppercase">
+                  <span className="mt-4 inline-flex items-center gap-1 font-heading text-[13.5px] font-bold text-[#F2C230] uppercase">
                     Explore
                     <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
@@ -134,14 +172,14 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      <section aria-labelledby="other-services-heading" className="border-t border-white/15 py-14 sm:py-16">
+      <section aria-labelledby="other-services-heading" className="border-t border-[#1F3B68] py-14 sm:py-16">
         <div className="gx-container">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+              <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#F2C230] uppercase">
                 Explore More
               </p>
-              <h2 id="other-services-heading" className="mt-1.5 text-[24px] font-extrabold text-white sm:text-[30px]">
+              <h2 id="other-services-heading" className="mt-1.5 text-[24px] font-bold text-white sm:text-[30px]">
                 Other Services
               </h2>
             </div>
@@ -156,16 +194,16 @@ export default function ServiceDetailPage() {
               <li key={r.slug}>
                 <Link
                   to={`/services/${r.slug}`}
-                  className="gx-purple-card gx-card-hover group flex h-full flex-col justify-between rounded-xl p-6"
+                  className="gx-blue-card gx-card-hover group flex h-full flex-col justify-between rounded-xl p-6"
                 >
                   <div>
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-[#D0CCD8] transition-colors group-hover:bg-[#2C0657] group-hover:text-white">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#2D5087] bg-[#142D57] text-[#F2C230] transition-colors group-hover:border-[#D9383A] group-hover:bg-[#D9383A] group-hover:text-white">
                       <DynamicIcon name={r.icon} className="h-5 w-5" />
                     </span>
                     <h3 className="mt-4 text-[18px] font-bold text-white sm:text-[19px]">{r.title}</h3>
-                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#D0CCD8]">{r.shortDesc}</p>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#C8D4E6]">{r.shortDesc}</p>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1 font-heading text-[13px] font-bold text-[#D0CCD8] uppercase transition-colors group-hover:text-white">
+                  <span className="mt-4 inline-flex items-center gap-1 font-heading text-[13px] font-bold text-[#F2C230] uppercase transition-colors group-hover:text-white">
                     View Service
                     <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>

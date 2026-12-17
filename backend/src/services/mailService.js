@@ -127,21 +127,21 @@ function renderEmailShell({ formName, subject, referenceCode, rows }) {
   const htmlRows = visibleRows
     .map(
       ([label, value]) =>
-        `<tr><td style="padding:10px 14px;border:1px solid #e2dce8;background:#f7f4fa;font-weight:700;color:#200142;width:190px;vertical-align:top;">${escapeHtml(label)}</td><td style="padding:10px 14px;border:1px solid #e2dce8;color:#1f1630;white-space:pre-line;word-break:break-word;">${escapeHtml(value)}</td></tr>`,
+        `<tr><td style="padding:10px 14px;border:1px solid #d5dfee;background:#f4f7fc;font-weight:700;color:#08162e;width:190px;vertical-align:top;">${escapeHtml(label)}</td><td style="padding:10px 14px;border:1px solid #d5dfee;color:#1b2a44;white-space:pre-line;word-break:break-word;">${escapeHtml(value)}</td></tr>`,
     )
     .join('');
 
   const textBody = visibleRows.map(([label, value]) => `${label}: ${value}`).join('\n');
 
   const html = `
-    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:660px;margin:0 auto;border:1px solid #e2dce8;border-radius:10px;overflow:hidden;background:#ffffff;">
-      <div style="background:#200142;color:#ffffff;padding:20px 24px;border-bottom:3px solid #f47721;">
+    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:660px;margin:0 auto;border:1px solid #d5dfee;border-radius:10px;overflow:hidden;background:#ffffff;">
+      <div style="background:#08162e;color:#ffffff;padding:20px 24px;border-bottom:3px solid #d9383a;">
         <h2 style="margin:0;font-size:19px;font-weight:700;">${escapeHtml(subject)}</h2>
-        <p style="margin:6px 0 0;color:#d0ccd8;font-size:13px;">${escapeHtml(formName)}${referenceCode ? ` · Reference: ${escapeHtml(referenceCode)}` : ''}</p>
+        <p style="margin:6px 0 0;color:#f2c230;font-size:13px;">${escapeHtml(formName)}${referenceCode ? ` · Reference: ${escapeHtml(referenceCode)}` : ''}</p>
       </div>
       <div style="padding:20px 24px;background:#ffffff;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">${htmlRows}</table>
-        <p style="margin:18px 0 0;font-size:12px;color:#655a76;">Reply directly to this email to respond to the sender (Reply-To is set to the customer's email address).</p>
+        <p style="margin:18px 0 0;font-size:12px;color:#4a5d79;">Reply directly to this email to respond to the sender (Reply-To is set to the customer's email address).</p>
       </div>
     </div>
   `;

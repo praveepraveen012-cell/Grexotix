@@ -63,17 +63,17 @@ export default function EducationPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#200142] text-[#D0CCD8] group-hover:bg-[#2C0657] group-hover:text-white">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E2244] text-[#C8D4E6] group-hover:bg-[#142D57] group-hover:text-white">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white border border-white/15">
                       {track.badge}
                     </span>
                   </div>
-                  <h2 className="mt-5 text-xl font-extrabold text-white group-hover:text-white">{track.title}</h2>
+                  <h2 className="mt-5 text-xl font-bold text-white group-hover:text-white">{track.title}</h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-body-muted">{track.desc}</p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#D0CCD8]">
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#C8D4E6]">
                   Explore Track
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </span>

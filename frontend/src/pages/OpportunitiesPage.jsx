@@ -29,12 +29,12 @@ export default function OpportunitiesPage() {
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white">
               <Briefcase className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 text-2xl font-extrabold text-white group-hover:text-white">Full-Time Careers</h2>
+            <h2 className="mt-5 text-2xl font-bold text-white group-hover:text-white">Full-Time Careers</h2>
             <p className="mt-2.5 flex-1 text-sm leading-relaxed text-body-muted">
               Browse active openings including Full Stack Developer and Graphic Designer. Build products and digital
               campaigns that impact learners and global clients.
             </p>
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#D0CCD8]">
+            <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#C8D4E6]">
               View Open Positions <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
@@ -43,15 +43,15 @@ export default function OpportunitiesPage() {
             to="/internship"
             className="group flex flex-col rounded-2xl border border-white/15 bg-white/[0.045] p-8 transition-all hover:-translate-y-1 hover:border-white/40 hover:bg-white/[0.08] hover:shadow-[var(--shadow-card-hover)]"
           >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-cta text-white">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#D9383A] text-white">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 text-2xl font-extrabold text-white group-hover:text-white">Internship Programs</h2>
+            <h2 className="mt-5 text-2xl font-bold text-white group-hover:text-white">Internship Programs</h2>
             <p className="mt-2.5 flex-1 text-sm leading-relaxed text-body-muted">
               15-day to 6-month structured internships (with or without training) in Web Design, Software, Mobile Apps,
               Graphic Design, and Digital Marketing.
             </p>
-            <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#D0CCD8]">
+            <span className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#C8D4E6]">
               Apply for Internship <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>

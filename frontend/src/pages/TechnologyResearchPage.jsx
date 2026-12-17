@@ -6,7 +6,7 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function TechnologyResearchPage() {
   return (
-    <div className="gx-purple-page text-white">
+    <div className="gx-blue-page text-white">
       <Seo
         title="Technology Research — AI, SaaS, Automation & Emerging Tech"
         description="Hands-on technology research domains inside Grexotix Innovation Lab covering AI, SaaS, RPA automation, IoT, robotics, data science, cybersecurity, cloud, and green technology."
@@ -27,7 +27,7 @@ export default function TechnologyResearchPage() {
       <section className="py-12 sm:py-14">
         <div className="gx-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <div className="gx-img-zoom-wrap rounded-2xl border border-white/15 bg-[#200142]">
+            <div className="gx-img-zoom-wrap rounded-2xl border border-white/15 bg-[#0E2244]">
               <img
                 src={assetUrl('/images/photos/innovation-lab.jpg')}
                 alt="Technology researchers and developers building software, electronics, and prototyping projects inside the Grexotix Innovation Lab"
@@ -40,13 +40,13 @@ export default function TechnologyResearchPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">
+            <p className="font-heading text-sm font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">
               Innovation Lab · Technology R&amp;D
             </p>
-            <h2 className="mt-2.5 text-[26px] leading-tight font-extrabold text-white sm:text-[32px]">
+            <h2 className="mt-2.5 text-[26px] leading-tight font-bold text-white sm:text-[32px]">
               Applied Software Engineering &amp; Emerging Tech Prototyping
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-[#D0CCD8] sm:text-[17.5px]">
+            <p className="mt-4 text-[16px] leading-relaxed text-[#C8D4E6] sm:text-[17.5px]">
               Inside the Grexotix Technology Research lab, engineers, mentors, and learners collaborate on practical
               proof-of-concepts across artificial intelligence, SaaS architectures, workflow automation, connected
               hardware, data engineering, and resilient digital infrastructure.
@@ -55,7 +55,7 @@ export default function TechnologyResearchPage() {
               {['AI & Automation', 'SaaS & Cloud', 'IoT & Robotics', 'Data & Cybersecurity'].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md border border-white/15 bg-[#200142] px-3.5 py-1.5 font-heading text-[13px] font-semibold text-white"
+                  className="rounded-md border border-white/15 bg-[#0E2244] px-3.5 py-1.5 font-heading text-[13px] font-semibold text-white"
                 >
                   {tag}
                 </span>
@@ -70,13 +70,13 @@ export default function TechnologyResearchPage() {
           {TECH_RESEARCH_TRACKS.map((track, idx) => (
             <article
               key={track.title}
-              className="flex flex-col rounded-xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[var(--shadow-card-hover)]"
+              className="flex flex-col rounded-xl border border-white/15 bg-[#0E2244] p-6 shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[var(--shadow-card-hover)]"
             >
-              <span className="font-heading text-xs font-extrabold tracking-widest text-[#D0CCD8]">
+              <span className="font-heading text-xs font-bold tracking-widest text-[#C8D4E6]">
                 DOMAIN {String(idx + 1).padStart(2, '0')}
               </span>
-              <h2 className="mt-2 text-lg font-extrabold text-white">{track.title}</h2>
-              <p className="mt-1 text-xs font-semibold text-[#D0CCD8]">{track.tagline}</p>
+              <h2 className="mt-2 text-lg font-bold text-white">{track.title}</h2>
+              <p className="mt-1 text-xs font-semibold text-[#C8D4E6]">{track.tagline}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-body-muted">{track.summary}</p>
             </article>
           ))}

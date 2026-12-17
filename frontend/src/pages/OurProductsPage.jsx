@@ -12,25 +12,25 @@ export default function OurProductsPage() {
         path="/our-products"
       />
 
-      <section className="gx-purple-gradient relative overflow-hidden py-16 text-white sm:py-20 lg:py-24">
+      <section className="gx-blue-gradient relative overflow-hidden py-16 text-white sm:py-20 lg:py-24">
         <div className="gx-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy */}
             <div className="lg:col-span-7">
-              <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase sm:text-sm">
+              <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#C8D4E6] uppercase sm:text-sm">
                 Grexotix Edutech LLP
               </p>
 
-              <h1 className="mt-3 text-[36px] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
-                OUR <span className="text-[#D0CCD8]">PRODUCTS</span>
+              <h1 className="mt-3 text-[36px] leading-[1.08] font-bold tracking-tight text-white sm:text-[46px] lg:text-[56px]">
+                OUR <span className="text-[#C8D4E6]">PRODUCTS</span>
               </h1>
 
-              <p className="mt-3.5 font-heading text-lg font-semibold text-[#D0CCD8] sm:text-2xl">
+              <p className="mt-3.5 font-heading text-lg font-semibold text-[#C8D4E6] sm:text-2xl">
                 Innovative Digital Products &amp; Solutions by Grexotix.
               </p>
 
-              <div className="gx-purple-card mt-7 rounded-2xl p-6 sm:p-8">
-                <span className="inline-flex items-center rounded-md bg-orange-cta px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
+              <div className="gx-blue-card mt-7 rounded-2xl p-6 sm:p-8">
+                <span className="inline-flex items-center rounded-md bg-[#D9383A] px-3.5 py-1.5 font-heading text-xs font-bold tracking-[0.12em] text-white uppercase sm:text-sm">
                   Coming Soon
                 </span>
 
@@ -38,7 +38,7 @@ export default function OurProductsPage() {
                   We are working on innovative digital products designed to simplify business operations, improve
                   productivity and create better digital experiences.
                 </p>
-                <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#D0CCD8] sm:text-[18px]">
+                <p className="mt-4 text-[16px] font-medium leading-relaxed text-[#C8D4E6] sm:text-[18px]">
                   Stay connected with Grexotix. Exciting solutions are coming soon!
                 </p>
               </div>
@@ -54,7 +54,7 @@ export default function OurProductsPage() {
                 </Button>
               </div>
 
-              <p className="mt-6 text-sm text-[#D0CCD8]">
+              <p className="mt-6 text-sm text-[#C8D4E6]">
                 Interested in early updates or custom product partnerships? Email{' '}
                 <a
                   href={`mailto:${SITE.emailPrimary}`}
@@ -68,7 +68,7 @@ export default function OurProductsPage() {
 
             {/* Right Clean Editorial Product Development Card */}
             <div className="lg:col-span-5">
-              <div className="gx-purple-card rounded-2xl p-7 text-white sm:p-9">
+              <div className="gx-blue-card rounded-2xl p-7 text-white sm:p-9">
                 <div className="flex items-center gap-4 border-b border-white/15 pb-5">
                   <img
                     src={SITE.logoMark}
@@ -78,10 +78,10 @@ export default function OurProductsPage() {
                     height="56"
                   />
                   <div>
-                    <p className="font-heading text-xs font-bold tracking-[0.12em] text-[#D0CCD8] uppercase">
+                    <p className="font-heading text-xs font-bold tracking-[0.12em] text-[#C8D4E6] uppercase">
                       Status
                     </p>
-                    <h2 className="text-xl font-extrabold text-white">In Development</h2>
+                    <h2 className="text-xl font-bold text-white">In Development</h2>
                   </div>
                 </div>
 
@@ -92,7 +92,7 @@ export default function OurProductsPage() {
                     </span>
                     <div>
                       <h3 className="font-heading text-[15px] font-bold text-white">Business Operations</h3>
-                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
+                      <p className="mt-0.5 text-sm text-[#C8D4E6]">
                         Tools engineered to streamline workflows and daily coordination.
                       </p>
                     </div>
@@ -103,7 +103,7 @@ export default function OurProductsPage() {
                     </span>
                     <div>
                       <h3 className="font-heading text-[15px] font-bold text-white">Productivity &amp; Automation</h3>
-                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
+                      <p className="mt-0.5 text-sm text-[#C8D4E6]">
                         Practical software built to reduce repetitive manual effort.
                       </p>
                     </div>
@@ -114,7 +114,7 @@ export default function OurProductsPage() {
                     </span>
                     <div>
                       <h3 className="font-heading text-[15px] font-bold text-white">Reliable Digital Experiences</h3>
-                      <p className="mt-0.5 text-sm text-[#D0CCD8]">
+                      <p className="mt-0.5 text-sm text-[#C8D4E6]">
                         Clean, responsive, security-focused architecture from day one.
                       </p>
                     </div>

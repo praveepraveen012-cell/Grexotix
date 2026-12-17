@@ -1,53 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  /* Approved Grexotix Dark-Purple Brand Palette */
-  --color-purple-midnight: #060024;
-  --color-purple-deep: #140034;
-  --color-purple-plum: #200142;
-  --color-purple-plum-hover: #2C0657;
-  --color-orange-cta: #F47721;
-  --color-orange-hover: #DC6210;
+  /* Restored Grexotix Corporate Palette: Dark Blue, White, Red & Yellow */
+  --color-blue-deep: #061124;
+  --color-blue-primary: #08162E;
+  --color-blue-surface: #0E2244;
+  --color-blue-surface-alt: #0B1A36;
+  --color-blue-card-hover: #142D57;
+  --color-blue-border: #1F3B68;
+  --color-blue-border-hover: #3B63A3;
+  --color-accent-red: #D9383A;
+  --color-accent-red-hover: #BD2D2F;
+  --color-accent-yellow: #F2C230;
+  --color-accent-yellow-hover: #DCAD1E;
 
-  /* Dark-purple surfaces & borders */
-  --color-surface-light: #200142;
-  --color-surface-muted: #140034;
-  --color-border-subtle: rgba(255, 255, 255, 0.15);
+  /* Semantic tokens mapped strictly to corporate blue palette */
+  --color-orange-cta: #D9383A;
+  --color-orange-hover: #BD2D2F;
+  --color-surface-light: #0E2244;
+  --color-surface-muted: #0B1A36;
+  --color-border-subtle: rgba(148, 184, 232, 0.22);
   --color-body: #FFFFFF;
-  --color-body-muted: #D0CCD8;
-  --color-brand-purple: #140034;
-
-  /* Compatibility mappings aligned strictly to approved dark-purple palette */
-  --color-brand-primary: #200142;
-  --color-brand-primary-hover: #2C0657;
+  --color-body-muted: #C8D4E6;
+  --color-brand-primary: #142D57;
+  --color-brand-primary-hover: #1C3C70;
   --color-brand-dark: #FFFFFF;
-  --color-brand-lavender: #200142;
-  --color-brand-background: #060024;
+  --color-brand-lavender: #0E2244;
+  --color-brand-background: #08162E;
   --color-brand-charcoal: #FFFFFF;
+  --color-brand-purple: #08162E;
 
-  /* Official Typography: Montserrat headings/nav/buttons + Century Gothic body */
+  /* Official Typography: Montserrat (headings/nav/buttons) + Century Gothic (body) */
   --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-body: "Century Gothic", "Questrial", system-ui, -apple-system, sans-serif;
 
-  /* Subtle dark-purple elevation shadows */
-  --shadow-card: 0 8px 28px -12px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 18px 40px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.2);
-  --shadow-header: 0 4px 20px -6px rgba(6, 0, 36, 0.35);
+  /* Clean corporate elevation shadows (no neon/glow) */
+  --shadow-card: 0 8px 24px -12px rgba(2, 8, 23, 0.65);
+  --shadow-card-hover: 0 14px 32px -12px rgba(2, 8, 23, 0.78);
+  --shadow-header: 0 4px 18px -6px rgba(2, 8, 23, 0.22);
 }
 
 :root {
-  --grexotix-purple-start: #060024;
-  --grexotix-purple-middle: #140034;
-  --grexotix-purple-end: #200142;
-  --brand-gradient: linear-gradient(
-    110deg,
-    var(--grexotix-purple-start) 0%,
-    var(--grexotix-purple-middle) 48%,
-    var(--grexotix-purple-end) 100%
-  );
-  --gx-surface-on-dark: #200142;
-  --gx-surface-on-dark-hover: #2C0657;
-  --gx-border-on-dark: rgba(255, 255, 255, 0.15);
+  --gx-blue-deep: #061124;
+  --gx-blue-base: #08162E;
+  --gx-blue-alt: #0B1A36;
+  --gx-blue-card: #0E2244;
+  --gx-blue-card-hover: #142D57;
+  --gx-blue-border: rgba(148, 184, 232, 0.22);
+  --gx-red: #D9383A;
+  --gx-yellow: #F2C230;
 }
 
 @layer base {
@@ -56,22 +57,21 @@
     font-family: var(--font-body);
     font-size: 16px;
     color: var(--color-body);
-    background-color: #060024;
+    background-color: #08162E;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    background: var(--brand-gradient);
-    background-attachment: fixed;
-    color: var(--color-body);
+    background-color: #08162E;
+    color: #FFFFFF;
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.7;
   }
 
   @media (min-width: 1024px) {
     body {
-      font-size: 17px;
+      font-size: 16.5px;
     }
   }
 
@@ -83,17 +83,18 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     color: #FFFFFF;
+    font-weight: 700;
   }
 
   select option {
-    background-color: #140034;
+    background-color: #0B1A36;
     color: #FFFFFF;
   }
 
   :focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid #F2C230;
     outline-offset: 2px;
   }
 }
@@ -106,82 +107,99 @@
   padding-inline: clamp(16px, 3vw, 48px);
 }
 
-/* Continuous Dark-Purple Theme Surfaces */
+/* Corporate Dark-Blue Theme Surfaces */
 .gx-dark-canvas,
 .gx-hero-surface,
 .gx-cta-gradient,
+.gx-blue-page,
 .gx-purple-gradient,
 .gx-purple-page {
-  background: var(--brand-gradient);
+  background-color: #08162E;
 }
 
 .gx-section-alt {
-  background: rgba(6, 0, 36, 0.34);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0B1A36;
+  border-top: 1px solid rgba(148, 184, 232, 0.14);
+  border-bottom: 1px solid rgba(148, 184, 232, 0.14);
 }
 
+.gx-blue-card,
 .gx-purple-card,
 .gx-glass-light,
 .gx-glass-dark {
-  background: var(--gx-surface-on-dark);
-  border: 1px solid var(--gx-border-on-dark);
+  background-color: #0E2244;
+  border: 1px solid var(--gx-blue-border);
   box-shadow: var(--shadow-card);
-  color: var(--color-body);
+  color: #FFFFFF;
 }
 
 .gx-glass-dropdown {
   background: #FFFFFF;
-  border: 1px solid rgba(32, 1, 66, 0.15);
-  box-shadow: 0 18px 42px -12px rgba(6, 0, 36, 0.45);
+  border: 1px solid #D5DFEE;
+  box-shadow: 0 16px 36px -12px rgba(6, 17, 36, 0.28);
 }
 
-/* Dark-purple form inputs */
+/* Dark-blue form inputs */
 .gx-input {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: #140034;
-  padding: 0.7rem 0.9rem;
-  font-size: 16px;
+  border: 1px solid #2A4B7C;
+  background: #061124;
+  padding: 0.65rem 0.85rem;
+  font-size: 15.5px;
   color: #FFFFFF;
-  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
 }
 
 .gx-input::placeholder {
-  color: rgba(208, 204, 216, 0.65);
+  color: #8CA3C4;
 }
 
 .gx-input:focus {
-  border-color: #FFFFFF;
-  background: #200142;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  border-color: #F2C230;
+  background: #0A1D3D;
+  box-shadow: 0 0 0 2px rgba(242, 194, 48, 0.22);
   outline: none;
 }
 
 .gx-label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
   font-family: var(--font-heading);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: #E6EEF9;
 }
 
-/* Content stays immediately visible (no blank mid-scroll bands) */
+/* Content stays visible immediately (never hidden waiting for scroll observers) */
 .gx-reveal,
 .gx-reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Refined, Smooth Hover Animations (220-300ms, reduced-motion safe) */
+/* Subtle Corporate Entrance & Hover Animations (220-320ms, reduced-motion safe) */
+@keyframes gx-section-in {
+  from {
+    opacity: 0.88;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gx-section-enter {
+  animation: gx-section-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes gx-dropdown-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -190,12 +208,12 @@
 }
 
 .gx-dropdown-panel {
-  animation: gx-dropdown-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gx-dropdown-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gx-nav-link {
   position: relative;
-  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gx-nav-link::after {
@@ -205,10 +223,10 @@
   right: 0.5rem;
   bottom: 0;
   height: 2px;
-  background-color: #200142;
+  background-color: #D9383A;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gx-nav-link:hover::after,
@@ -218,33 +236,33 @@
 
 .gx-card-hover {
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
   .gx-card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.32);
-    background-color: var(--gx-surface-on-dark-hover);
+    transform: translateY(-3px);
+    border-color: #3B63A3;
+    background-color: #142D57;
     box-shadow: var(--shadow-card-hover);
   }
 }
 
 .gx-logo-tile {
   transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
   .gx-logo-tile:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.45);
-    box-shadow: 0 12px 28px -10px rgba(32, 1, 66, 0.55);
+    transform: translateY(-2px);
+    border-color: #F2C230;
+    box-shadow: 0 10px 24px -10px rgba(2, 8, 23, 0.55);
   }
 }
 
@@ -253,37 +271,36 @@
 }
 
 .gx-img-zoom-wrap img {
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
   .gx-img-zoom-wrap:hover img {
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
 }
 
 .gx-footer-link {
-  transition: color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
   .gx-footer-link:hover {
-    color: #FFFFFF;
-    transform: translateX(4px);
+    color: #F2C230;
+    transform: translateX(3px);
   }
 }
 
 .gx-btn-hover {
   transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gx-btn-hover svg {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
@@ -291,7 +308,7 @@
     transform: translateY(-1px);
   }
   .gx-btn-hover:hover svg:last-child {
-    transform: translateX(3px);
+    transform: translateX(2px);
   }
 }
 
@@ -299,6 +316,7 @@
   html {
     scroll-behavior: auto;
   }
+  .gx-section-enter,
   .gx-dropdown-panel {
     animation: none;
   }

@@ -101,9 +101,9 @@ export default function TrainingEnquiryForm({
   };
 
   return (
-    <div className="gx-purple-card rounded-2xl p-6 sm:p-8">
+    <div className="gx-blue-card rounded-2xl p-6 sm:p-8">
       <h3 className="text-[22px] font-bold text-white sm:text-[26px]">{heading}</h3>
-      <p className="mt-1.5 text-[16px] text-[#D0CCD8]">{subheading}</p>
+      <p className="mt-1.5 text-[16px] text-[#C8D4E6]">{subheading}</p>
 
       {state.status === 'success' && (
         <div role="status" className="mt-5 rounded-xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-emerald-100">

@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
 
 export default function VsrPage() {
   return (
-    <div className="gx-purple-page text-white">
+    <div className="gx-blue-page text-white">
       <Seo
         title="VSR — Grexotix Edutech LLP"
         description="Dedicated VSR section for Grexotix Edutech LLP. Official details and program documentation will be published here once approved by management."
@@ -21,19 +21,19 @@ export default function VsrPage() {
 
       <section className="py-14 sm:py-20">
         <div className="gx-container max-w-4xl">
-          <div className="gx-purple-card rounded-2xl p-8 sm:p-10">
+          <div className="gx-blue-card rounded-2xl p-8 sm:p-10">
             <div className="flex items-center gap-4">
-              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-white/10 text-[#D0CCD8]">
+              <span className="inline-flex h-13 w-13 items-center justify-center rounded-xl bg-white/10 text-[#C8D4E6]">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#D0CCD8] uppercase">Dedicated Section</p>
-                <h2 className="text-[26px] font-extrabold text-white sm:text-[32px]">VSR</h2>
+                <p className="font-heading text-xs font-bold tracking-[0.14em] text-[#C8D4E6] uppercase">Dedicated Section</p>
+                <h2 className="text-[26px] font-bold text-white sm:text-[32px]">VSR</h2>
               </div>
             </div>
 
             <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-white/15 bg-black/25 p-5 text-[16px] leading-relaxed text-white/90 sm:text-[17.5px]">
-              <Info className="mt-1 h-5 w-5 shrink-0 text-[#D0CCD8]" aria-hidden="true" />
+              <Info className="mt-1 h-5 w-5 shrink-0 text-[#C8D4E6]" aria-hidden="true" />
               <p>
                 Official VSR content, scope, and verified documentation are awaiting approval and submission by
                 Grexotix management. No unverified descriptions or assumptions are published on this page.
@@ -50,9 +50,9 @@ export default function VsrPage() {
               </Button>
             </div>
 
-            <p className="mt-5 text-[15px] text-[#D0CCD8]">
+            <p className="mt-5 text-[15px] text-[#C8D4E6]">
               For direct assistance, contact{' '}
-              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-[#D0CCD8] hover:underline">
+              <a href={`mailto:${SITE.emailPrimary}`} className="font-semibold text-[#C8D4E6] hover:underline">
                 {SITE.emailPrimary}
               </a>
               .

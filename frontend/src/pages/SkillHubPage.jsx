@@ -9,9 +9,9 @@ import { SKILL_HUB_COURSES } from '../data/skillHub';
 const CATEGORIES = ['All', 'Technical', 'Non-Technical', 'Management'];
 
 const BADGE_MAP = {
-  Technical: 'bg-[#200142] text-white border-white/25',
+  Technical: 'bg-[#142D57] text-[#93C5FD] border-[#3B63A3]',
   'Non-Technical': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
-  Management: 'bg-orange-500/15 text-orange-200 border-orange-400/35',
+  Management: 'bg-[#F2C230]/15 text-[#F2C230] border-[#F2C230]/35',
 };
 
 export default function SkillHubPage() {
@@ -51,7 +51,7 @@ export default function SkillHubPage() {
       <section className="gx-section-alt py-11 sm:py-14">
         <div className="gx-container">
           {/* Controls */}
-          <div className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-[#200142] p-4 shadow-[var(--shadow-card)] gx-card-hover sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-[#0E2244] p-4 shadow-[var(--shadow-card)] gx-card-hover sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Course categories">
               {CATEGORIES.map((cat) => {
                 const count =
@@ -67,7 +67,7 @@ export default function SkillHubPage() {
                     aria-selected={active}
                     onClick={() => setCategory(cat)}
                     className={`cursor-pointer rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
-                      active ? 'bg-[#200142] border border-white/25 text-white' : 'bg-white/[0.045] text-white hover:bg-white/[0.1]'
+                      active ? 'bg-[#0E2244] border border-white/25 text-white' : 'bg-white/[0.045] text-white hover:bg-white/[0.1]'
                     }`}
                   >
                     {cat} ({count})
@@ -77,21 +77,21 @@ export default function SkillHubPage() {
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#D0CCD8]/80" aria-hidden="true" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#C8D4E6]/80" aria-hidden="true" />
               <input
                 type="search"
                 aria-label="Search Skill Hub courses"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search Python, SEO, Agile..."
-                className="w-full rounded-lg border border-white/15 bg-white/[0.045] py-2 pr-3 pl-9 text-sm text-white placeholder:text-[#D0CCD8]/80 focus:border-white/25 focus:bg-[#200142] focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-white/[0.045] py-2 pr-3 pl-9 text-sm text-white placeholder:text-[#C8D4E6]/80 focus:border-white/25 focus:bg-[#0E2244] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Grid */}
           {filtered.length === 0 ? (
-            <div className="mt-10 rounded-xl border border-white/15 bg-[#200142] p-12 text-center">
+            <div className="mt-10 rounded-xl border border-white/15 bg-[#0E2244] p-12 text-center">
               <p className="text-base font-bold text-white">No courses matched “{query}”.</p>
               <button
                 type="button"
@@ -99,7 +99,7 @@ export default function SkillHubPage() {
                   setQuery('');
                   setCategory('All');
                 }}
-                className="mt-3 cursor-pointer text-sm font-semibold text-[#D0CCD8] hover:underline"
+                className="mt-3 cursor-pointer text-sm font-semibold text-[#C8D4E6] hover:underline"
               >
                 Reset filters
               </button>
@@ -109,7 +109,7 @@ export default function SkillHubPage() {
               {filtered.map((course) => (
                 <article
                   key={course.category + course.name}
-                  className="flex flex-col rounded-xl border border-white/15 bg-[#200142] p-6 shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[var(--shadow-card-hover)]"
+                  className="flex flex-col rounded-xl border border-white/15 bg-[#0E2244] p-6 shadow-[var(--shadow-card)] gx-card-hover transition-all hover:-translate-y-0.5 hover:border-white/40 hover:shadow-[var(--shadow-card-hover)]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${BADGE_MAP[course.category]}`}>
@@ -120,18 +120,18 @@ export default function SkillHubPage() {
                       {course.duration}
                     </span>
                   </div>
-                  <h2 className="mt-3.5 text-lg font-extrabold text-white">{course.name}</h2>
+                  <h2 className="mt-3.5 text-lg font-bold text-white">{course.name}</h2>
                   <dl className="mt-3.5 flex-1 space-y-2.5 text-xs leading-relaxed">
                     <div>
-                      <dt className="font-bold text-[#D0CCD8] uppercase">Key Areas Covered</dt>
+                      <dt className="font-bold text-[#C8D4E6] uppercase">Key Areas Covered</dt>
                       <dd className="text-body">{course.areas}</dd>
                     </div>
                     <div>
-                      <dt className="font-bold text-[#D0CCD8] uppercase">Real-Life Applications</dt>
+                      <dt className="font-bold text-[#C8D4E6] uppercase">Real-Life Applications</dt>
                       <dd className="text-body-muted">{course.applications}</dd>
                     </div>
                     <div>
-                      <dt className="font-bold text-[#D0CCD8] uppercase">Career Scope</dt>
+                      <dt className="font-bold text-[#C8D4E6] uppercase">Career Scope</dt>
                       <dd className="text-body-muted">{course.scope}</dd>
                     </div>
                   </dl>
