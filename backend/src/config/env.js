@@ -46,7 +46,9 @@ const env = {
     secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : true,
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.MAIL_FROM || 'Grexotix Website <no-reply@grexotix.com>',
+    from:
+      process.env.MAIL_FROM ||
+      (process.env.SMTP_USER ? `Grexotix Website <${process.env.SMTP_USER}>` : 'Grexotix Website <no-reply@grexotix.com>'),
     to: process.env.MAIL_TO || 'info@grexotix.com',
   },
 };
@@ -58,8 +60,10 @@ function warnIfMisconfigured() {
   if (isProd && (!process.env.IP_HASH_SALT || process.env.IP_HASH_SALT.includes('replace_with'))) {
     console.warn('[config] IP_HASH_SALT / SESSION_SECRET should be set to a strong random value in production.');
   }
-  if (env.smtp.enabled && (!env.smtp.host || !env.smtp.user || !env.smtp.pass)) {
-    console.warn('[config] SMTP_ENABLED=true but SMTP credentials are incomplete.');
+  if (!env.smtp.enabled) {
+    console.warn('[config] SMTP_ENABLED is not true. Form submissions will return 503 until SMTP is enabled and configured.');
+  } else if (!env.smtp.host || !env.smtp.user || !env.smtp.pass) {
+    console.warn('[config] SMTP_ENABLED=true but SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are incomplete.');
   }
 }
 

@@ -25,6 +25,10 @@ function errorHandler(err, _req, res, _next) {
     return sendError(res, 400, 'INVALID_JSON', 'Request body must be valid JSON.');
   }
 
+  if (err.type === 'entity.too.large') {
+    return sendError(res, 413, 'PAYLOAD_TOO_LARGE', 'Submitted request payload is too large.');
+  }
+
   if (err.message === 'CORS_ORIGIN_DENIED') {
     return sendError(res, 403, 'CORS_DENIED', 'Origin is not permitted.');
   }

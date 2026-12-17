@@ -46,6 +46,28 @@ export default function InternshipPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (state.status === 'loading') return;
+
+    if (form.fullName.trim().length < 2) {
+      setState({ status: 'error', message: 'Please enter your full name.' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid email address.' });
+      return;
+    }
+    if (!/^[+]?[\d\s\-().]{7,25}$/.test(form.phone.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid phone number.' });
+      return;
+    }
+    if (form.institutionName.trim().length < 2 || form.degree.trim().length < 2 || form.department.trim().length < 2 || !form.yearOfStudy.trim()) {
+      setState({ status: 'error', message: 'Please complete your college, degree, department, and year of study.' });
+      return;
+    }
+    if (form.portfolioUrl.trim() && !/^https?:\/\//i.test(form.portfolioUrl.trim())) {
+      setState({ status: 'error', message: 'Resume / portfolio link must start with http:// or https://.' });
+      return;
+    }
+
     setState({ status: 'loading', message: '' });
     try {
       const res = await api.submitInternship(
@@ -145,7 +167,7 @@ export default function InternshipPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))} className="hidden" aria-hidden="true" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>

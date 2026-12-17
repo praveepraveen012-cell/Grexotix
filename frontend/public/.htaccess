@@ -12,7 +12,7 @@
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # Do not rewrite /api requests (handled by cPanel Node.js Passenger App / Proxy)
-  RewriteCond %{REQUEST_URI} ^/api/ [NC]
+  RewriteCond %{REQUEST_URI} ^/api(/|$) [NC]
   RewriteRule ^ - [L]
 
   # Serve existing static files and directories directly

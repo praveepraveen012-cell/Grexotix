@@ -6,7 +6,7 @@ const bcrypt = backendRequire('bcryptjs');
 const nodemailer = backendRequire('nodemailer');
 const poolModule = require('../../../backend/src/database/pool');
 const { env } = require('../../../backend/src/config/env');
-const { sendEnquiryNotification } = require('../../../backend/src/services/mailService');
+const { sendEnquiryNotification, sendNewsletterNotification, resolveFormMeta, resetTransporterCache } = require('../../../backend/src/services/mailService');
 const enquiryService = require('../../../backend/src/services/enquiryService');
 const authService = require('../../../backend/src/services/authService');
 
@@ -14,6 +14,7 @@ describe('mailService', () => {
   const originalSmtp = { ...env.smtp };
 
   afterEach(() => {
+    resetTransporterCache();
     Object.assign(env.smtp, originalSmtp);
     vi.restoreAllMocks();
   });
@@ -51,14 +52,47 @@ describe('mailService', () => {
       message: '<b>Interested</b> in web development',
     });
 
-    expect(result).toEqual({ sent: true });
+    expect(result.sent).toBe(true);
+    expect(result.to).toBe('info@grexotix.com');
+    expect(result.replyTo).toBe('user@example.com');
+    expect(result.subject).toBe('New Contact Enquiry – Grexotix');
     expect(sendMail).toHaveBeenCalledTimes(1);
     const mailArgs = sendMail.mock.calls[0][0];
     expect(mailArgs.to).toBe('info@grexotix.com');
     expect(mailArgs.replyTo).toBe('user@example.com');
+    expect(mailArgs.subject).toBe('New Contact Enquiry – Grexotix');
     expect(mailArgs.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(mailArgs.html).toContain('Acme &amp; Co');
+    expect(mailArgs.html).toContain('Submission Date &amp; Time');
     expect(mailArgs.html).not.toContain('<script>');
+  });
+
+  it('derives clear subjects for WordPress, Appointments, Training, Careers, Internships, Events, and Newsletter', () => {
+    expect(resolveFormMeta({ enquiryType: 'CONTACT', sourcePage: '/services/wordpress-development', interestedService: 'WordPress Development' }).subject).toBe('New WordPress Service Enquiry – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'CONTACT', sourcePage: '/contact-us', metadata: { selectedEnquiryCategory: 'Consulting' } }).subject).toBe('New Appointment Request – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'TRAINING', sourcePage: '/campus-to-corporate' }).subject).toBe('New Education & Training Enquiry – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'CAREER', sourcePage: '/careers' }).subject).toBe('New Career Application – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'INTERNSHIP', sourcePage: '/internship' }).subject).toBe('New Internship Application – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'EVENT', sourcePage: '/register-for-events' }).subject).toBe('New Event Registration – Grexotix');
+    expect(resolveFormMeta({ enquiryType: 'NEWSLETTER', sourcePage: 'footer' }).subject).toBe('New Newsletter Subscription – Grexotix');
+  });
+
+  it('sends newsletter notification email to info@grexotix.com with subscriber Reply-To', async () => {
+    const sendMail = vi.fn().mockResolvedValueOnce({ messageId: 'news-1' });
+    vi.spyOn(nodemailer, 'createTransport').mockReturnValue({ sendMail });
+
+    env.smtp.enabled = true;
+    env.smtp.host = 'smtp.example.com';
+    env.smtp.user = 'mailer@example.com';
+    env.smtp.pass = 'test-pass';
+    env.smtp.to = 'info@grexotix.com';
+
+    const result = await sendNewsletterNotification({ email: 'subscriber@example.com', source: 'footer' });
+    expect(result.sent).toBe(true);
+    const mailArgs = sendMail.mock.calls[0][0];
+    expect(mailArgs.to).toBe('info@grexotix.com');
+    expect(mailArgs.replyTo).toBe('subscriber@example.com');
+    expect(mailArgs.subject).toBe('New Newsletter Subscription – Grexotix');
   });
 
   it('returns SMTP_SEND_FAILED gracefully when sendMail throws', async () => {
@@ -119,10 +153,18 @@ describe('database pool pingDatabase', () => {
 
 describe('enquiryService', () => {
   let fakePool;
-  const originalSmtpEnabled = env.smtp.enabled;
+  let sendMailMock;
+  const originalSmtp = { ...env.smtp };
 
   beforeEach(async () => {
-    env.smtp.enabled = false;
+    env.smtp.enabled = true;
+    env.smtp.host = 'smtp.example.com';
+    env.smtp.user = 'mailer@example.com';
+    env.smtp.pass = 'test-pass';
+    env.smtp.to = 'info@grexotix.com';
+    sendMailMock = vi.fn().mockResolvedValue({ messageId: 'ok-1' });
+    vi.spyOn(nodemailer, 'createTransport').mockReturnValue({ sendMail: sendMailMock });
+
     await poolModule.closePool();
     fakePool = {
       execute: vi.fn(),
@@ -133,13 +175,14 @@ describe('enquiryService', () => {
   });
 
   afterEach(async () => {
-    env.smtp.enabled = originalSmtpEnabled;
+    resetTransporterCache();
+    Object.assign(env.smtp, originalSmtp);
     await poolModule.closePool();
     vi.restoreAllMocks();
   });
 
-  it('creates an enquiry using parameterized query and returns reference code', async () => {
-    fakePool.execute.mockResolvedValueOnce([{ insertId: 42 }]);
+  it('creates an enquiry using parameterized query, confirms email delivery, and returns reference code', async () => {
+    fakePool.execute.mockResolvedValueOnce([{ insertId: 42 }]).mockResolvedValueOnce([{ affectedRows: 1 }]);
 
     const res = await enquiryService.createEnquiry(
       {
@@ -159,9 +202,32 @@ describe('enquiryService', () => {
     expect(res.id).toBe(42);
     expect(res.referenceCode).toMatch(/^CNT-\d{6}-[A-F0-9]{6}$/);
     expect(res.enquiryType).toBe('CONTACT');
-    expect(res.notificationSent).toBe(false);
+    expect(res.notificationSent).toBe(true);
     expect(fakePool.execute.mock.calls[0][0]).toContain('INSERT INTO enquiries');
     expect(fakePool.execute.mock.calls[0][1]).toContain('idem-key-123456');
+    expect(fakePool.execute.mock.calls[1][0]).toContain('UPDATE enquiries SET notification_sent = 1');
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
+    expect(sendMailMock.mock.calls[0][0].to).toBe('info@grexotix.com');
+    expect(sendMailMock.mock.calls[0][0].replyTo).toBe('arjun@example.com');
+  });
+
+  it('throws 503 EMAIL_DELIVERY_FAILED when SMTP is disabled so success is never faked', async () => {
+    env.smtp.enabled = false;
+    fakePool.execute.mockResolvedValueOnce([{ insertId: 99 }]);
+
+    await expect(
+      enquiryService.createEnquiry(
+        {
+          enquiryType: 'CONTACT',
+          fullName: 'Arjun Kumar',
+          email: 'arjun@example.com',
+          phone: '9876543210',
+          message: 'Email failure test message.',
+          sourcePage: '/contact-us',
+        },
+        { idempotencyKey: 'fail-key-123456' },
+      ),
+    ).rejects.toMatchObject({ statusCode: 503, code: 'EMAIL_DELIVERY_FAILED' });
   });
 
   it('deduplicates matching idempotency key and throws 409 on mismatched payload', async () => {
@@ -195,10 +261,12 @@ describe('enquiryService', () => {
     ).rejects.toMatchObject({ statusCode: 409, code: 'IDEMPOTENCY_CONFLICT' });
   });
 
-  it('subscribes newsletter and returns dashboard stats with numeric coercion', async () => {
+  it('subscribes newsletter, sends notification email, and returns dashboard stats with numeric coercion', async () => {
     fakePool.execute.mockResolvedValueOnce([{ affectedRows: 1 }]);
     const sub = await enquiryService.subscribeNewsletter({ email: 'news@example.com', source: 'footer', ipHash: 'h1' });
-    expect(sub).toEqual({ email: 'news@example.com', status: 'ACTIVE' });
+    expect(sub).toEqual({ email: 'news@example.com', status: 'ACTIVE', notificationSent: true });
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
+    expect(sendMailMock.mock.calls[0][0].subject).toBe('New Newsletter Subscription – Grexotix');
 
     fakePool.execute
       .mockResolvedValueOnce([

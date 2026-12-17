@@ -4,18 +4,28 @@ const backendRequire = createRequire(path.resolve(__dirname, '../../backend/pack
 const request = backendRequire('supertest');
 const mysql = backendRequire('mysql2/promise');
 const bcrypt = backendRequire('bcryptjs');
+const nodemailer = backendRequire('nodemailer');
 const poolModule = require('../../backend/src/database/pool');
 const { env } = require('../../backend/src/config/env');
 const { createApp } = require('../../backend/src/app');
+const { resetTransporterCache } = require('../../backend/src/services/mailService');
 
 describe('Grexotix REST API integration tests', () => {
   let fakePool;
   let app;
   let consoleSpy;
-  const originalSmtpEnabled = env.smtp.enabled;
+  let sendMailMock;
+  const originalSmtp = { ...env.smtp };
 
   beforeEach(async () => {
-    env.smtp.enabled = false;
+    env.smtp.enabled = true;
+    env.smtp.host = 'smtp.example.com';
+    env.smtp.user = 'mailer@example.com';
+    env.smtp.pass = 'test-pass';
+    env.smtp.to = 'info@grexotix.com';
+    sendMailMock = vi.fn().mockResolvedValue({ messageId: 'int-msg-1' });
+    vi.spyOn(nodemailer, 'createTransport').mockReturnValue({ sendMail: sendMailMock });
+
     await poolModule.closePool();
     fakePool = {
       execute: vi.fn(),
@@ -28,7 +38,8 @@ describe('Grexotix REST API integration tests', () => {
   });
 
   afterEach(async () => {
-    env.smtp.enabled = originalSmtpEnabled;
+    resetTransporterCache();
+    Object.assign(env.smtp, originalSmtp);
     consoleSpy.mockRestore();
     await poolModule.closePool();
     vi.restoreAllMocks();
@@ -111,7 +122,7 @@ describe('Grexotix REST API integration tests', () => {
     expect(tooFast.body.error.code).toBe('SUBMITTED_TOO_FAST');
 
     // Valid -> 201
-    fakePool.execute.mockResolvedValueOnce([{ insertId: 55 }]);
+    fakePool.execute.mockResolvedValueOnce([{ insertId: 55 }]).mockResolvedValueOnce([{ affectedRows: 1 }]);
     const ok = await request(app)
       .post('/api/enquiries/contact')
       .set('Idempotency-Key', 'contact-idem-12345')
@@ -126,6 +137,43 @@ describe('Grexotix REST API integration tests', () => {
       });
     expect(ok.status).toBe(201);
     expect(ok.body.data.referenceCode).toMatch(/^CNT-/);
+    expect(ok.body.data.notificationSent).toBe(true);
+    expect(ok.body.message).toContain('Thank you for contacting Grexotix!');
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
+    expect(sendMailMock.mock.calls[0][0].to).toBe('info@grexotix.com');
+    expect(sendMailMock.mock.calls[0][0].replyTo).toBe('arjun@example.com');
+
+    // Also works when cPanel Passenger strips /api prefix
+    fakePool.execute.mockResolvedValueOnce([{ insertId: 56 }]).mockResolvedValueOnce([{ affectedRows: 1 }]);
+    const stripped = await request(app)
+      .post('/enquiries/contact')
+      .send({
+        fullName: 'WordPress Client',
+        email: 'wp@example.com',
+        phone: '+91 98765 43210',
+        interestedService: 'WordPress Development',
+        sourcePage: '/services/wordpress-development',
+        message: 'Need a responsive WordPress business website.',
+        formStartedAt: Date.now() - 5000,
+      });
+    expect(stripped.status).toBe(201);
+    expect(sendMailMock.mock.calls.at(-1)[0].subject).toBe('New WordPress Service Enquiry – Grexotix');
+
+    // Returns 503 EMAIL_DELIVERY_FAILED when SMTP is unavailable
+    env.smtp.enabled = false;
+    fakePool.execute.mockResolvedValueOnce([{ insertId: 57 }]);
+    const smtpDown = await request(app)
+      .post('/api/enquiries/contact')
+      .send({
+        fullName: 'Arjun Kumar',
+        email: 'arjun@example.com',
+        phone: '+91 98765 43210',
+        message: 'Testing SMTP unavailable response.',
+        formStartedAt: Date.now() - 5000,
+      });
+    expect(smtpDown.status).toBe(503);
+    expect(smtpDown.body.error.code).toBe('EMAIL_DELIVERY_FAILED');
+    env.smtp.enabled = true;
 
     // Database connection failure -> 503
     fakePool.execute.mockRejectedValueOnce(Object.assign(new Error('refused'), { code: 'ECONNREFUSED' }));
@@ -212,11 +260,13 @@ describe('Grexotix REST API integration tests', () => {
   it('supports multipart PDF resume upload on /api/enquiries/career and rejects invalid file types', async () => {
     const { deleteResumeFile } = require('../../backend/src/middleware/uploadResume');
     let savedKey = null;
-    fakePool.execute.mockImplementationOnce(async (_sql, params) => {
-      // resume_storage_key param index is 19
-      savedKey = params.find((p) => typeof p === 'string' && /^[a-f0-9-]{36}\.pdf$/i.test(p)) || null;
-      return [{ insertId: 88 }];
-    });
+    fakePool.execute
+      .mockImplementationOnce(async (_sql, params) => {
+        // resume_storage_key param index is 19
+        savedKey = params.find((p) => typeof p === 'string' && /^[a-f0-9-]{36}\.pdf$/i.test(p)) || null;
+        return [{ insertId: 88 }];
+      })
+      .mockResolvedValueOnce([{ affectedRows: 1 }]);
 
     const uploadOk = await request(app)
       .post('/api/enquiries/career')
@@ -236,6 +286,12 @@ describe('Grexotix REST API integration tests', () => {
     expect(uploadOk.status).toBe(201);
     expect(uploadOk.body.data.resume?.originalName).toBe('priya-resume.pdf');
     expect(savedKey).toMatch(/^[a-f0-9-]{36}\.pdf$/);
+    const careerMail = sendMailMock.mock.calls.at(-1)[0];
+    expect(careerMail.to).toBe('info@grexotix.com');
+    expect(careerMail.replyTo).toBe('priya@example.com');
+    expect(careerMail.subject).toBe('New Career Application – Grexotix');
+    expect(careerMail.attachments).toHaveLength(1);
+    expect(careerMail.attachments[0].filename).toBe('priya-resume.pdf');
     if (savedKey) await deleteResumeFile(savedKey);
 
     const badExt = await request(app)

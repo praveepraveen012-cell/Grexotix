@@ -60,6 +60,10 @@ function createApp() {
     });
   });
 
+  // Also serve routes at root so cPanel Passenger sub-URI mounts (grexotix.com/api)
+  // work seamlessly whether Passenger strips the /api prefix or preserves it.
+  app.use('/', generalApiLimiter, apiRouter);
+
   app.use(notFoundHandler);
   app.use(errorHandler);
 

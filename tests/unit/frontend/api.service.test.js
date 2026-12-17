@@ -100,7 +100,16 @@ describe('frontend API service', () => {
     await expect(api.adminDashboard()).rejects.toMatchObject({
       status: 502,
       code: 'REQUEST_FAILED',
-      message: 'Request failed (502). Please try again.',
+      message: 'Request failed (502). Please try again or email info@grexotix.com directly.',
+    });
+
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      mockJsonResponse(404, null, 'text/html'),
+    );
+    await expect(api.submitContact({})).rejects.toMatchObject({
+      status: 404,
+      code: 'REQUEST_FAILED',
+      message: 'The submission service is currently unavailable (404). Please try again shortly or email info@grexotix.com directly.',
     });
   });
 

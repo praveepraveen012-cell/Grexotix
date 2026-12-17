@@ -89,12 +89,22 @@ npm run build
 
 1. Enable **AutoSSL / HTTPS** on `grexotix.com`, `www.grexotix.com` (and `api.grexotix.com` if used).
 2. Verify `https://grexotix.com/api/health` returns `{ "status": "ok", "database": "connected" }`.
-3. Submit one test enquiry via:
+   - If you get a **404** on `/api/health` or form submissions, confirm in **cPanel → Setup Node.js App** that the `grexotix-api` application is **Started**, `Application startup file` is `app.js`, and `Application URL` is `grexotix.com/api` (the Express app supports both `/api/*` and stripped `/*` paths automatically).
+3. Test live SMTP authentication and inbox delivery from cPanel Terminal (inside the Node app virtual environment):
+   ```bash
+   cd ~/grexotix-api
+   npm run smtp:verify -- --send-test
+   ```
+   Confirm `SMTP connection verified` and that the test email arrives at `info@grexotix.com`. Note: keep `MAIL_FROM` matching an existing cPanel mailbox (usually the same address as `SMTP_USER`).
+4. Submit one test enquiry via:
    - Contact Us form
+   - WordPress / IT Service enquiry form
    - Campus to Corporate training proposal form
    - Register for Events form
+   - Careers form (with a PDF resume)
+   - Internship form
    - Footer newsletter form
-4. Confirm each record appears in **phpMyAdmin** and notification email arrives at `MAIL_TO`.
-5. Sign in at `https://grexotix.com/admin`, confirm status updates and **Export CSV** work, then delete any test rows.
-6. Test React Router deep links directly (refresh on `/campus-to-corporate`, `/services/web-development`, `/skill-hub`).
-7. Confirm no `.env`, `schema.sql`, or source maps are accessible publicly.
+5. Confirm each record appears in **phpMyAdmin** and notification email (with `Reply-To` set to the sender and resume attached for Careers) arrives at `info@grexotix.com`.
+6. Sign in at `https://grexotix.com/admin`, confirm status updates and **Export CSV** work, then delete any test rows.
+7. Test React Router deep links directly (refresh on `/campus-to-corporate`, `/services/web-development`, `/skill-hub`).
+8. Confirm no `.env`, `schema.sql`, or source maps are accessible publicly.

@@ -66,10 +66,15 @@ export default function Footer() {
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (status.state === 'loading') return;
+    const trimmed = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setStatus({ state: 'error', message: 'Please enter a valid email address.' });
+      return;
+    }
     setStatus({ state: 'loading', message: '' });
     try {
-      const res = await api.submitNewsletter({ email: email.trim(), source: 'footer', website: honeypot });
+      const res = await api.submitNewsletter({ email: trimmed, source: 'footer', website: honeypot });
       setStatus({ state: 'success', message: res.message || 'Subscribed successfully!' });
       setEmail('');
     } catch (err) {

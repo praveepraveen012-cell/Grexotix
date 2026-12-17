@@ -48,8 +48,12 @@ async function request(path, { method = 'GET', body, headers = {}, idempotencyKe
 
   if (!response.ok) {
     const errPayload = data?.error || {};
+    const fallbackMessage =
+      !isJson && response.status === 404
+        ? 'The submission service is currently unavailable (404). Please try again shortly or email info@grexotix.com directly.'
+        : `Request failed (${response.status}). Please try again or email info@grexotix.com directly.`;
     throw new ApiError(
-      errPayload.message || `Request failed (${response.status}). Please try again.`,
+      errPayload.message || fallbackMessage,
       {
         status: response.status,
         code: errPayload.code || 'REQUEST_FAILED',

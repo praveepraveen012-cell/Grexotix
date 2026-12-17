@@ -50,7 +50,7 @@ async function submitContact(req, res, next) {
 
     return res.status(201).json({
       data: saved,
-      message: `Thank you for contacting Grexotix. Your reference number is ${saved.referenceCode}.`,
+      message: `Thank you for contacting Grexotix! Your enquiry has been submitted successfully. Our team will get back to you soon. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     return next(err);
@@ -82,7 +82,7 @@ async function submitTraining(req, res, next) {
 
     return res.status(201).json({
       data: saved,
-      message: `Your training proposal request has been submitted. Reference number: ${saved.referenceCode}.`,
+      message: `Thank you for contacting Grexotix! Your enquiry has been submitted successfully. Our team will get back to you soon. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     return next(err);
@@ -124,7 +124,7 @@ async function submitEventRegistration(req, res, next) {
 
     return res.status(201).json({
       data: saved,
-      message: `Your event registration is confirmed. Reference number: ${saved.referenceCode}.`,
+      message: `Thank you for contacting Grexotix! Your registration has been submitted successfully. Our team will get back to you soon. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     return next(err);
@@ -164,7 +164,7 @@ async function submitCareer(req, res, next) {
 
     return res.status(201).json({
       data: saved,
-      message: `Application received for ${data.position}. Reference number: ${saved.referenceCode}.`,
+      message: `Thank you for contacting Grexotix! Your application for ${data.position} has been submitted successfully. Our team will get back to you soon. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     if (savedResume?.storageKey) {
@@ -208,7 +208,7 @@ async function submitInternship(req, res, next) {
 
     return res.status(201).json({
       data: saved,
-      message: `Internship application received. Reference number: ${saved.referenceCode}.`,
+      message: `Thank you for contacting Grexotix! Your internship application has been submitted successfully. Our team will get back to you soon. Reference number: ${saved.referenceCode}.`,
     });
   } catch (err) {
     return next(err);

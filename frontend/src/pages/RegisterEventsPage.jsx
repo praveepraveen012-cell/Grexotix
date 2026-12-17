@@ -56,6 +56,26 @@ export default function RegisterEventsPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (state.status === 'loading') return;
+    if (form.fullName.trim().length < 2) {
+      setState({ status: 'error', message: 'Please enter your full name.', ref: '' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid email address.', ref: '' });
+      return;
+    }
+    if (!/^[+]?[\d\s\-().]{7,25}$/.test(form.phone.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid mobile number.', ref: '' });
+      return;
+    }
+    if (!/^[+]?[\d\s\-().]{7,25}$/.test(form.whatsapp.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid WhatsApp number.', ref: '' });
+      return;
+    }
+    if (form.institutionName.trim().length < 2 || form.designation.trim().length < 2) {
+      setState({ status: 'error', message: 'Please enter your institution/company name and designation.', ref: '' });
+      return;
+    }
     if (form.trainingCategories.length === 0) {
       setState({ status: 'error', message: 'Please select at least one training/workshop category.', ref: '' });
       return;
@@ -133,7 +153,7 @@ export default function RegisterEventsPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))} className="hidden" aria-hidden="true" />
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

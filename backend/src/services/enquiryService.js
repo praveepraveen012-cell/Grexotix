@@ -1,7 +1,7 @@
 const { query } = require('../database/pool');
 const { AppError } = require('../utils/errors');
 const { generateReferenceCode, sanitizeCsvCell } = require('../utils/security');
-const { sendEnquiryNotification } = require('./mailService');
+const { sendEnquiryNotification, sendNewsletterNotification } = require('./mailService');
 const { deleteResumeFile } = require('../middleware/uploadResume');
 
 function mapEnquiryRow(row) {
@@ -109,19 +109,26 @@ async function createEnquiry(record, { idempotencyKey, ipHash }) {
     const saved = {
       id: result.insertId,
       referenceCode,
+      submittedAt: new Date(),
       ...record,
     };
 
     const mailResult = await sendEnquiryNotification(saved);
-    if (mailResult.sent) {
-      await query('UPDATE enquiries SET notification_sent = 1 WHERE id = ?', [result.insertId]);
+    if (!mailResult.sent) {
+      throw new AppError(
+        503,
+        'EMAIL_DELIVERY_FAILED',
+        'We could not complete email delivery right now. Please try again shortly or email info@grexotix.com directly.',
+      );
     }
+
+    await query('UPDATE enquiries SET notification_sent = 1 WHERE id = ?', [result.insertId]);
 
     return {
       id: result.insertId,
       referenceCode,
       enquiryType: record.enquiryType,
-      notificationSent: mailResult.sent,
+      notificationSent: true,
       ...(record.resume
         ? { resume: { originalName: record.resume.originalName, sizeBytes: record.resume.sizeBytes } }
         : {}),
@@ -129,15 +136,43 @@ async function createEnquiry(record, { idempotencyKey, ipHash }) {
   } catch (err) {
     if (err.code === 'ER_DUP_ENTRY' && cleanKey) {
       const existing = await query(
-        'SELECT id, reference_code, enquiry_type, email, notification_sent FROM enquiries WHERE idempotency_key = ? LIMIT 1',
+        `SELECT id, reference_code, enquiry_type, email, notification_sent,
+                resume_original_name, resume_storage_key, resume_mime_type, resume_size_bytes
+         FROM enquiries WHERE idempotency_key = ? LIMIT 1`,
         [cleanKey],
       );
       if (existing.length > 0 && existing[0].email === record.email && existing[0].enquiry_type === record.enquiryType) {
+        if (!existing[0].notification_sent) {
+          const retryPayload = {
+            id: existing[0].id,
+            referenceCode: existing[0].reference_code,
+            submittedAt: new Date(),
+            ...record,
+            resume: existing[0].resume_storage_key
+              ? {
+                  originalName: existing[0].resume_original_name,
+                  storageKey: existing[0].resume_storage_key,
+                  mimeType: existing[0].resume_mime_type,
+                  sizeBytes: existing[0].resume_size_bytes,
+                }
+              : record.resume,
+          };
+          const retryMail = await sendEnquiryNotification(retryPayload);
+          if (!retryMail.sent) {
+            throw new AppError(
+              503,
+              'EMAIL_DELIVERY_FAILED',
+              'We could not complete email delivery right now. Please try again shortly or email info@grexotix.com directly.',
+            );
+          }
+          await query('UPDATE enquiries SET notification_sent = 1 WHERE id = ?', [existing[0].id]);
+        }
+
         return {
           id: existing[0].id,
           referenceCode: existing[0].reference_code,
           enquiryType: existing[0].enquiry_type,
-          notificationSent: Boolean(existing[0].notification_sent),
+          notificationSent: true,
           deduplicated: true,
         };
       }
@@ -154,7 +189,21 @@ async function subscribeNewsletter({ email, source, ipHash }) {
      ON DUPLICATE KEY UPDATE status = 'ACTIVE', updated_at = CURRENT_TIMESTAMP`,
     [email, source || 'footer', ipHash || null],
   );
-  return { email, status: 'ACTIVE' };
+
+  const mailResult = await sendNewsletterNotification({
+    email,
+    source: source || 'footer',
+    submittedAt: new Date(),
+  });
+  if (!mailResult.sent) {
+    throw new AppError(
+      503,
+      'EMAIL_DELIVERY_FAILED',
+      'We could not complete email delivery right now. Please try again shortly or email info@grexotix.com directly.',
+    );
+  }
+
+  return { email, status: 'ACTIVE', notificationSent: true };
 }
 
 async function getDashboardStats() {

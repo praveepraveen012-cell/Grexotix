@@ -102,6 +102,27 @@ export default function CareersPage() {
     if (state.status === 'loading') return;
     if (fileError) return;
 
+    if (form.fullName.trim().length < 2) {
+      setState({ status: 'error', message: 'Please enter your full name.' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid email address.' });
+      return;
+    }
+    if (!/^[+]?[\d\s\-().]{7,25}$/.test(form.phone.trim())) {
+      setState({ status: 'error', message: 'Please enter a valid phone number.' });
+      return;
+    }
+    if (form.position.trim().length < 2) {
+      setState({ status: 'error', message: 'Please enter the position you are applying for.' });
+      return;
+    }
+    if (form.message.trim().length < 10) {
+      setState({ status: 'error', message: 'Please include at least 10 characters in your cover note & skills.' });
+      return;
+    }
+
     setState({ status: 'loading', message: '' });
     try {
       const payload = new FormData();
@@ -236,7 +257,7 @@ export default function CareersPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))} className="hidden" aria-hidden="true" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -287,7 +308,7 @@ export default function CareersPage() {
                   <button
                     type="button"
                     onClick={triggerReplace}
-                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/[0.045] px-4 py-6 text-center transition-colors hover:border-white/40-dark hover:bg-[#2C0657]"
+                    className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-white/[0.045] px-4 py-6 text-center transition-colors hover:border-white/40 hover:bg-[#2C0657]"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-primary text-white">
                       <Upload className="h-5 w-5" aria-hidden="true" />

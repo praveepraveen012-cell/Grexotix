@@ -19,6 +19,12 @@ export default function ServiceDetailPage() {
   const subServices = SERVICES_LIST.filter((s) => s.slug !== 'it-services');
   const related = SERVICES_LIST.filter((s) => s.slug !== service.slug).slice(0, 6);
 
+  const serviceOptionMap = {
+    'UX Design': 'UI / UX Design',
+    'IT Services': 'IT Services & CCTV / Security',
+  };
+  const defaultServiceOption = serviceOptionMap[service.title] || service.title;
+
   return (
     <div className="gx-purple-page text-white">
       <Seo
@@ -79,7 +85,7 @@ export default function ServiceDetailPage() {
           <aside id="service-enquiry" className="scroll-mt-24 lg:col-span-5">
             <EnquiryForm
               defaultEnquiryType="Technology Services"
-              defaultService={service.title}
+              defaultService={defaultServiceOption}
               sourcePage={`/services/${service.slug}`}
               title={`Enquire About ${service.title}`}
               subtitle="Tell us about your project goals, timeline, and scope to receive a tailored proposal."
