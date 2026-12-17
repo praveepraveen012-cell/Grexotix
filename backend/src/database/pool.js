@@ -13,6 +13,7 @@ function getPool() {
       database: env.db.database,
       waitForConnections: true,
       connectionLimit: env.db.connectionLimit,
+      connectTimeout: 8000,
       queueLimit: 50,
       charset: 'utf8mb4',
       timezone: '+05:30',

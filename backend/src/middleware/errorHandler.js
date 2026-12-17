@@ -33,8 +33,23 @@ function errorHandler(err, _req, res, _next) {
     return sendError(res, 403, 'CORS_DENIED', 'Origin is not permitted.');
   }
 
-  if (err.code === 'ECONNREFUSED' || err.code === 'ER_ACCESS_DENIED_ERROR' || err.code === 'ER_BAD_DB_ERROR') {
-    console.error('[api] Database error:', err.code);
+  const dbUnavailableCodes = new Set([
+    'ECONNREFUSED',
+    'ER_ACCESS_DENIED_ERROR',
+    'ER_BAD_DB_ERROR',
+    'PROTOCOL_CONNECTION_LOST',
+    'ETIMEDOUT',
+    'ENOTFOUND',
+    'EHOSTUNREACH',
+  ]);
+
+  if (dbUnavailableCodes.has(err.code)) {
+    console.error('[api] Database connection error:', err.code);
+    return sendError(res, 503, 'SERVICE_UNAVAILABLE', 'Database service is temporarily unavailable. Please try again shortly.');
+  }
+
+  if (err.code === 'ER_NO_SUCH_TABLE') {
+    console.error('[api] Database table missing — import database/schema.sql or run npm run db:init.');
     return sendError(res, 503, 'SERVICE_UNAVAILABLE', 'Database service is temporarily unavailable. Please try again shortly.');
   }
 
